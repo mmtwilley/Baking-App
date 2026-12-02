@@ -43,7 +43,7 @@ Comments marked `TBD` or `CHECK` are open questions to settle before a rule move
 
 Open questions that affect many rules:
 
-- **Sugar amounts.** Lamb (pp.28-29) describes too little vs. too much sugar for bread, cake, cookies, preserves and ice cream, but gives no amounts, so those thresholds are all `TBD`. Look for typical sugar ranges in other sources.
+- **Sugar amounts.** Lamb (pp.28-29) describes too little vs. too much sugar for bread, cake, cookies, preserves and ice cream, but gives no amounts, so those thresholds are all `TBD`. The exceptions are Victoria sponge (p.29: half or double a standard recipe's sugar), and a typical jam ratio of 0.5 sugar to fruit. Look for typical sugar ranges in other sources.
 - **Lamb's hydration counting.** `bread-hyd-001` and `bread-hyd-002` assume she counts milk and eggs at full weight. Confirm from her baker's-percentage examples.
 - **Egg yolks and sugar.** Lamb (p.28) says sugar left on yolks "burns" them into lumps. Waiting on her "All About Eggs" section for details.
 

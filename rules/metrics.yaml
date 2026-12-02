@@ -79,7 +79,14 @@ metrics:
   fruit_macerated:
     kind: recipe
     type: bool
-    definition: Fruit is tossed with sugar and left to release juice before cooking.
+    definition: >
+      Fruit is tossed with sugar and left at least 15 minutes to release
+      juice before cooking or serving.
+
+  fruit_topping:
+    kind: recipe
+    type: bool
+    definition: Fresh fruit is spooned onto a finished dessert, such as a cake or pavlova.
 
   bagel_boiled:
     kind: recipe

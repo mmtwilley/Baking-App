@@ -9,8 +9,10 @@ recipe_types:
   croissant: bread          # yeasted, so proofing and kneading rules apply
 
   cake: null
-  pound_cake: cake
-  sponge_cake: cake
+  butter_cake: cake         # creamed: rises from air beaten into butter
+  pound_cake: butter_cake
+  victoria_sponge: butter_cake
+  sponge_cake: cake         # foam: rises from whipped eggs
 
   pastry: null
   pie_dough: pastry

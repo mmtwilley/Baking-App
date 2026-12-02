@@ -79,6 +79,61 @@ rules:
       - { key: lamb2024, page: "29" }
     contested_with: []
 
+  - id: vsponge-sugar-001
+    title: Victoria sponge with half the sugar is domed, dense and dry
+    recipe_types: [victoria_sponge]
+    status: draft
+    when:
+      all:
+        - { metric: sugar_pct, op: "<", value: 50 }  # CHECK: assumes a standard recipe at about 100% sugar (equal weights)
+    outcome: Very domed, very dense and dry
+    reason: >
+      Without enough sugar to slow gluten, starch and egg setting, the
+      structure sets too early. Water that sugar would have held escapes
+      as steam, so the cake dries out.
+    fix: Restore the sugar toward the standard amount.
+    confidence: medium
+    sources:
+      - { key: lamb2024, page: "29" }
+    contested_with: []
+
+  - id: vsponge-sugar-002
+    title: Victoria sponge with double the sugar collapses and turns rusk-like
+    recipe_types: [victoria_sponge]
+    status: draft
+    when:
+      all:
+        - { metric: sugar_pct, op: ">=", value: 200 }  # CHECK: assumes a standard recipe at about 100% sugar (equal weights)
+    outcome: Very dry; collapses in the center; rusk-like texture with a thick crust
+    reason: >
+      So much tenderizing weakens the structure until the center falls.
+      After baking, the excess sugar recrystallizes, giving a dry,
+      rusk-like crumb and a thick crust.
+    fix: Reduce the sugar toward the standard amount.
+    confidence: medium
+    sources:
+      - { key: lamb2024, page: "29" }
+    contested_with: []
+
+  - id: cake-honey-001
+    title: Swapping some sugar for honey doesn't help a creamed cake rise
+    recipe_types: [cake]
+    status: draft
+    when:
+      all:
+        - { metric: mix_method, op: "==", value: creaming }
+        - { metric: sweetener_liquid, op: "==", value: true }
+    outcome: No extra rise despite honey's water content; less air beaten in during creaming
+    reason: >
+      You might expect honey's water to add steam and lift, but honey
+      can't beat air into butter the way sugar crystals do, so the cake
+      loses creamed air instead.
+    fix: null
+    confidence: medium             # CHECK: excerpt cut off mid-sentence
+    sources:
+      - { key: lamb2024, page: "29" }
+    contested_with: []
+
   # ---------------------------------------------------------------- cookies
 
   - id: cookie-sugar-001
@@ -117,19 +172,42 @@ rules:
 
   - id: pie-fruit-001
     title: Macerating fruit helps it hold its shape when cooked
-    recipe_types: [pie_filling]
+    recipe_types: [pie_filling, fruit_preserve]
     status: draft
     when:
       all:
         - { metric: fruit_macerated, op: "==", value: false }
-    outcome: Fruit breaks down more during cooking; no syrup drawn off
+    outcome: Fruit breaks down more during cooking and loses its chunks; sugar more likely to stick or burn
     reason: >
-      Sugar draws juice out of the fruit before cooking, so the fruit keeps
-      its shape better, and the juice makes a syrup.
+      Water pressing against the fruit's cell walls is what keeps it firm.
+      Cooking breaks the cells and releases that water all at once.
+      Maceration draws much of the water out gently beforehand, so the
+      cells break down less when heated. The sugar also dissolves into
+      the drawn-out juice, so it's less likely to stick or burn.
     fix: Toss the fruit with sugar and let it sit before cooking.
     confidence: medium
     sources:
       - { key: lamb2024, page: "28" }
+      - { key: lamb2024, page: "29" }
+    contested_with: []
+
+  - id: topping-fruit-001
+    title: Unmacerated fruit weeps on cakes and pavlovas
+    recipe_types: [cake, meringue]
+    status: draft
+    when:
+      all:
+        - { metric: fruit_topping, op: "==", value: true }
+        - { metric: fruit_macerated, op: "==", value: false }
+    outcome: Fruit weeps juice onto the dessert
+    reason: >
+      Fresh fruit keeps releasing juice after it's cut. Macerating draws
+      the juice out first, so the fruit and its syrup can be spooned on
+      separately.
+    fix: Macerate the fruit, then spoon the fruit and syrup on separately.
+    confidence: medium
+    sources:
+      - { key: lamb2024, page: "29" }
     contested_with: []
 
   - id: preserve-sugar-001
@@ -138,7 +216,7 @@ rules:
     status: draft
     when:
       all:
-        - { metric: sugar_fruit_ratio, op: "<", value: null }  # TBD: Lamb gives no sugar amounts
+        - { metric: sugar_fruit_ratio, op: "<", value: null }  # TBD: Lamb gives no limits; jam typically uses 0.5 (p.29)
     outcome: Not sweet enough; doesn't set
     reason: >
       Sugar binds water, which helps the fruit set. The right amount also
@@ -156,7 +234,7 @@ rules:
     status: draft
     when:
       all:
-        - { metric: sugar_fruit_ratio, op: ">", value: null }  # TBD: Lamb gives no sugar amounts
+        - { metric: sugar_fruit_ratio, op: ">", value: null }  # TBD: Lamb gives no limits; jam typically uses 0.5 (p.29)
     outcome: Overly sweet; thick, cloying texture
     reason: >
       Past the amount needed to set and preserve, extra sugar only adds

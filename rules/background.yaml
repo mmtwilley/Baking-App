@@ -154,3 +154,42 @@ notes:
     recipe_types: [cake]
     sources:
       - { key: lamb2024, page: "29" }
+
+  - id: bg-sugar-007
+    topic: High-sugar bakes are soft and gooey
+    summary: >
+      Sugar binds water and slows gluten formation, starch gelatinization
+      and egg setting, which is why high-sugar bakes like brownies stay
+      soft and gooey.
+    recipe_types: [all]
+    sources:
+      - { key: lamb2024, page: "29" }
+
+  - id: bg-sugar-008
+    topic: Sugar pulls water from the air
+    summary: >
+      Sugar can draw so much water that it dehydrates other ingredients or
+      absorbs moisture from the air, which can spoil icing or make
+      meringues sticky.
+    recipe_types: [all]
+    sources:
+      - { key: lamb2024, page: "29" }
+
+  - id: bg-sugar-009
+    topic: Spoilage depends on free water
+    summary: >
+      Bacteria and mold need free water. Sugar ties water up, which is why
+      high-sugar jams keep; freezing and drying work the same way.
+    recipe_types: [fruit_preserve]
+    sources:
+      - { key: lamb2024, page: "29" }
+
+  - id: bg-sugar-010
+    topic: Typical maceration amounts and times
+    summary: >
+      Maceration uses 5-20% sugar of the fruit's weight for fruit spooned
+      onto desserts, and about 50% for jams. It can last from 15 minutes
+      to a week.
+    recipe_types: [pie_filling, fruit_preserve, cake, meringue]
+    sources:
+      - { key: lamb2024, page: "29" }
