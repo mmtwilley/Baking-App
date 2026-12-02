@@ -2,7 +2,9 @@
 #
 # Rule fields:
 #   id             stable; never reuse
-#   recipe_types   list of recipe types the rule applies to
+#   recipe_types   list of recipe types the rule applies to; a rule for a
+#                  parent type also applies to its children (see
+#                  recipe_types: below), never the other way round
 #   status         draft | active | contested | retired
 #   when           all: [...] or any: [...] of conditions
 #                  condition: { metric, op, value }
@@ -54,6 +56,32 @@ sources:
     publisher: Clarkson Potter
     year: 2024
     type: book
+
+# Recipe type -> parent type (null = top level). Chains are allowed,
+# e.g. a rule for bread also applies to croissant.
+recipe_types:
+  bread: null
+  focaccia: bread
+  milk_bread: bread
+  brioche: bread
+  bagel: bread
+  croissant: bread          # yeasted, so proofing and kneading rules apply
+
+  cake: null
+  pound_cake: cake
+  sponge_cake: cake
+
+  pastry: null
+  pie_dough: pastry
+  puff_pastry: pastry
+  strudel: pastry
+  filo: pastry
+  cannoli: pastry
+
+  muffin: null
+  popover: null
+  meringue: null
+  pasta: null
 
 rules:
   # ---------------------------------------------------------------- general
@@ -174,6 +202,7 @@ rules:
     status: draft
     when:
       all:
+        - { metric: mix_method, op: "==", value: creaming }
         - { metric: creaming_adequate, op: "==", value: false }
     outcome: Shorter, denser cake
     reason: >
@@ -192,6 +221,7 @@ rules:
     status: draft
     when:
       all:
+        - { metric: mix_method, op: "==", value: creaming }
         - { metric: egg_addition, op: "==", value: all_at_once }
     outcome: Uneven baking, splotchy look, inconsistent interior texture
     reason: >
@@ -332,7 +362,7 @@ rules:
 
   - id: bread-flour-001
     title: Low-protein flour gives weaker bread structure
-    recipe_types: [bread, focaccia]
+    recipe_types: [bread]
     status: draft
     when:
       all:
@@ -351,7 +381,7 @@ rules:
 
   - id: bread-flour-002
     title: Non-wheat flours can't form gluten, whatever their protein
-    recipe_types: [bread, focaccia]
+    recipe_types: [bread]
     status: draft
     when:
       all:
@@ -388,7 +418,7 @@ rules:
 
   - id: bread-knead-002
     title: Rest breaks help when kneading high-hydration dough
-    recipe_types: [bread, focaccia]
+    recipe_types: [bread]
     status: draft
     when:
       all:
@@ -406,7 +436,7 @@ rules:
 
   - id: bread-gluten-001
     title: Don't start the bulk rise before gluten is developed
-    recipe_types: [bread, focaccia]
+    recipe_types: [bread]
     status: draft
     when:
       all:
