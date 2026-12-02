@@ -8,7 +8,9 @@
 #                  [all] means every recipe type
 #   status         draft | active | contested | retired
 #   when           all: [...] or any: [...] of conditions
-#                  condition: { metric, op, value }
+#                  condition: { metric, op, value }, or a nested all:/any:
+#                  block (any depth; more than two levels usually means
+#                  it should be two rules)
 #                  op: <  <=  >  >=  ==  !=  between ([lo, hi])  in ([a, b, ...])
 #   outcome        what happens, in plain words
 #   reason         why, paraphrased (never copied from the source)
@@ -45,7 +47,15 @@
 #     whole_wheat_fraction  whole-wheat flour weight / total flour weight (0-1)
 #     total_hydration_pct   total water (including hidden water) / flour
 #     fat_pct               total fat / flour
-#     dough_ph              estimated; needs pH values per ingredient
+#     soda_neutralization_ratio
+#                           acid from ingredients (meq) / baking soda (meq).
+#                           Baking powder is excluded (it carries its own
+#                           acid). Not evaluated when the recipe has no soda.
+#                           Needs acid_meq_per_100g per acidic ingredient
+#                           (buttermilk, yogurt, sour cream, brown sugar,
+#                           lemon juice, natural cocoa, cream of tartar).
+#                           Sanity checks: 1/2 tsp soda per cup buttermilk;
+#                           about 2 tsp cream of tartar per tsp soda.
 
 schema_version: 1
 
@@ -757,20 +767,20 @@ rules:
     contested_with: []
 
   - id: gen-ph-001
-    title: Very acidic or alkaline dough weakens gluten
+    title: Excess baking soda weakens gluten
     recipe_types: [all]
     status: draft
     when:
-      any:
-        - { metric: dough_ph, op: "<", value: 5 }
-        - { metric: dough_ph, op: ">", value: 7 }
+      all:
+        - { metric: soda_neutralization_ratio, op: "<", value: 0.85 }  # CHECK: cutoff has no source
     outcome: Less gluten; more tender structure
     reason: >
-      Gluten is strongest when slightly acidic. Below pH 5 (for example,
-      sour cream or buttermilk) or above 7 (baking soda), it weakens.
-      A splash of lemon juice or vinegar can lower pH slightly to help it.
+      Gluten is strongest when slightly acidic. Baking soda left without
+      enough acid to react with makes the batter alkaline (above pH 7),
+      which weakens it. Lamb's acidic limit (below pH 5) isn't covered
+      because batter pH can't be estimated from the recipe.
     fix: null
-    confidence: medium             # CHECK: dough_ph needs pH values per ingredient
+    confidence: medium
     sources:
       - { key: lamb2024, page: "19" }
     contested_with: []
@@ -859,4 +869,38 @@ rules:
     confidence: medium
     sources:
       - { key: lamb2024, page: "20" }
+    contested_with: []
+
+  # ---------------------------------------------------------------- chemical leavening
+
+  - id: leav-soda-001
+    title: Too little acid for the baking soda gives a soapy, metallic taste
+    recipe_types: [all]            # not evaluated when the recipe has no soda
+    status: draft
+    when:
+      all:
+        - { metric: soda_neutralization_ratio, op: "<", value: 0.85 }  # CHECK: cutoff has no source
+    outcome: Soapy or metallic flavor
+    reason: >
+      Baking soda needs acid to react. Whatever isn't neutralized stays in
+      the bake as an alkaline residue that tastes soapy or metallic.
+    fix: Reduce the baking soda, or add an acidic ingredient such as buttermilk or yogurt.
+    confidence: medium
+    sources: []                    # TBD: needs a source
+    contested_with: []
+
+  - id: leav-acid-001
+    title: Much more acid than the baking soda can use tastes tangy
+    recipe_types: [all]            # not evaluated when the recipe has no soda
+    status: draft
+    when:
+      all:
+        - { metric: soda_neutralization_ratio, op: ">", value: 1.15 }  # CHECK: cutoff has no source
+    outcome: Tangy or sour flavor
+    reason: >
+      Acid left over after the soda is used up stays in the bake and can
+      taste sharp. Mild excess is usually fine.
+    fix: Add a little more baking soda, or use less of the acidic ingredient.
+    confidence: low
+    sources: []                    # TBD: needs a source
     contested_with: []
