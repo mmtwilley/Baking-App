@@ -18,7 +18,7 @@ rules:
     reason: >
       Sugar pulls water away from the yeast and the flour proteins. In large
       amounts it dehydrates the yeast and holds back gluten.
-    fix: Reduce the sugar, or use more yeast for an enriched dough.
+    fix: Reduce the sugar.
     confidence: medium
     sources:
       - { key: lamb2024, page: "28" }
@@ -55,7 +55,7 @@ rules:
     outcome: Dry cake
     reason: >
       Sugar attracts and holds water, keeping the crumb moist.
-    fix: Most cakes tolerate about 20% less sugar than written; go no lower without testing.
+    fix: null
     confidence: medium
     sources:
       - { key: lamb2024, page: "29" }
