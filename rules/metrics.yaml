@@ -1,0 +1,235 @@
+# Metric dictionary. Every metric a rule uses must be defined here.
+#
+# kind:
+#   recipe      known before you start: ingredients and planned method
+#   observed    judged during the bake (stretch test, press test, ...);
+#               only usable for diagnosis, not for predicting from a recipe
+#   calculated  computed from the recipe's ingredients and weights
+# type: bool | number (with unit) | enum (with values)
+#
+# Percentages are of total flour weight (baker's percentage) unless noted.
+
+schema_version: 1
+
+metrics:
+  # ---------------------------------------------------------------- ingredients and method
+
+  sweetener_liquid:
+    kind: recipe
+    type: bool
+    definition: Recipe uses a liquid sweetener, such as honey or maple syrup.
+
+  fat_melted:
+    kind: recipe
+    type: bool
+    definition: Fat goes in liquid, either oil or melted butter.  # CHECK: rename to fat_liquid?
+
+  mix_method:
+    kind: recipe
+    type: enum
+    values: [wet_dry, creaming, reverse_creaming]
+    definition: Mixing method the recipe uses. Add values as new methods come up.
+
+  egg_addition:
+    kind: recipe
+    type: enum
+    values: [gradual, all_at_once]
+    definition: How eggs are added to creamed butter and sugar.
+
+  sugar_timing:
+    kind: recipe
+    type: enum
+    values: [with_flour, delayed]
+    definition: Whether sugar goes in with the flour or after the first mix.
+
+  fat_timing:
+    kind: recipe
+    type: enum
+    values: [with_flour, delayed]
+    definition: Whether fat is combined with the flour first or added after gluten has partly developed.
+
+  salt_timing:
+    kind: recipe
+    type: enum
+    values: [with_flour, delayed]
+    definition: Whether salt goes in with the flour or later.
+
+  addin_timing:
+    kind: recipe
+    type: enum
+    values: [early, after_development]
+    definition: When add-ins (nuts, chocolate, herbs) go in relative to gluten development.
+
+  alcohol_in_liquid:
+    kind: recipe
+    type: bool
+    definition: Some of the recipe's liquid is replaced with alcohol.
+
+  tangzhong_used:
+    kind: recipe
+    type: bool
+    definition: Part of the flour is cooked with liquid into a paste before mixing.
+
+  potato_added:
+    kind: recipe
+    type: bool
+    definition: Cooked potato, sweet potato or pumpkin is mixed into the dough.
+
+  # ---------------------------------------------------------------- resting and timing
+
+  batter_rest_min:
+    kind: recipe
+    type: number
+    unit: minutes
+    definition: Time between finishing mixing and baking. Read together with rest_temp.
+
+  rest_temp:
+    kind: recipe
+    type: enum
+    values: [room, fridge, frozen]
+    definition: Where batter or dough rests during batter_rest_min or extended_rest.
+
+  extended_rest:
+    kind: recipe
+    type: bool
+    definition: Dough gets a long rest, such as overnight in the fridge.
+
+  relax_min:
+    kind: recipe
+    type: number
+    unit: minutes
+    definition: Rest before shaping, after the last lamination turn or knead.
+
+  rested_before_shaping:
+    kind: recipe
+    type: bool
+    definition: Dough rests after kneading and before shaping.
+
+  first_fold_min:
+    kind: recipe
+    type: number
+    unit: minutes
+    definition: Time from finishing mixing to the first set of stretch-and-folds.
+
+  stretch_folds_done:
+    kind: recipe
+    type: bool
+    definition: Dough gets sets of stretch-and-folds during the first rise.
+
+  knead_rest_breaks:
+    kind: recipe
+    type: bool
+    definition: Kneading is paused for 2-3 minutes every 5-10 minutes.
+
+  dough_rotated_between_turns:
+    kind: recipe
+    type: bool
+    definition: Laminated dough is turned 90 degrees before each fold.
+
+  # ---------------------------------------------------------------- observed during the bake
+
+  mix_level:
+    kind: observed
+    type: enum
+    values: [undermixed, just_combined, overmixed]
+    definition: How thoroughly the batter or dough was mixed or folded, as judged by the baker.
+
+  batter_lumpy:
+    kind: observed
+    type: bool
+    definition: Batter has flour lumps or streaks of egg.
+
+  creaming_adequate:
+    kind: observed
+    type: bool
+    definition: Butter and sugar are visibly lighter in color and larger in volume.
+
+  egg_whip_level:
+    kind: observed
+    type: enum
+    values: [under, correct]
+    definition: Whether whole eggs reached the volume the recipe calls for.
+
+  yolk_in_whites:
+    kind: observed
+    type: bool
+    definition: Any egg yolk got into the whites before whipping.
+
+  meringue_peak:
+    kind: observed
+    type: enum
+    values: [soft, medium, stiff, overwhipped]
+    definition: Stage reached when whipping egg whites and sugar.
+
+  gluten_stage:
+    kind: observed
+    type: enum
+    values: [low, medium, high, overmixed]
+    definition: >
+      Stretch test. low = breaks instead of stretching; medium = stretches
+      but tears easily; high = stretches to a very thin pane; overmixed =
+      sticky and won't stretch.
+
+  bulk_started:
+    kind: observed
+    type: bool
+    definition: Dough has been set aside for its bulk rise.
+
+  proof_level:
+    kind: observed
+    type: enum
+    values: [under, correct, over]
+    definition: >
+      Press test. under = springs back quickly and completely; correct =
+      springs back slightly; over = doesn't spring back.
+
+  # ---------------------------------------------------------------- calculated
+
+  flour_protein_pct:
+    kind: calculated
+    type: number
+    unit: percent of flour weight
+    definition: >
+      Protein % of all flours (wheat or not), weighted by each flour's
+      weight. Each flour's protein % comes from the ingredient table or
+      the bag's label (protein grams / serving grams).
+
+  wheat_flour_fraction:
+    kind: calculated
+    type: number
+    unit: fraction (0-1)
+    definition: Wheat flour weight / total flour weight.
+
+  whole_wheat_fraction:
+    kind: calculated
+    type: number
+    unit: fraction (0-1)
+    definition: Whole-wheat flour weight / total flour weight.
+
+  total_hydration_pct:
+    kind: calculated
+    type: number
+    unit: percent of flour weight
+    definition: >
+      All water in the recipe, including water inside eggs, butter, milk,
+      yogurt and other ingredients, / total flour weight. This is not the
+      same as water available to the flour: water bound up in eggs or
+      butter behaves differently from water added directly.
+
+  fat_pct:
+    kind: calculated
+    type: number
+    unit: percent of flour weight
+    definition: >
+      All fat in the recipe, including fat inside butter (about 80%), egg
+      yolks and dairy, / total flour weight.
+
+  soda_neutralization_ratio:
+    kind: calculated
+    type: number
+    unit: ratio
+    definition: >
+      Acid capacity of the ingredients (meq) / baking soda (meq). Baking
+      powder is excluded, since it carries its own acid. Not evaluated
+      when the recipe has no baking soda. Needs acid_meq_per_100g for each
+      acidic ingredient.

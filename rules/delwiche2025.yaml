@@ -51,6 +51,7 @@ rules:
     status: draft
     when:
       all:
+        - { metric: rest_temp, op: "==", value: room }
         - { metric: batter_rest_min, op: ">=", value: null }  # TBD: rest time not in excerpt
     outcome: Higher rise; popovers hold their shape better
     reason: >
@@ -68,6 +69,7 @@ rules:
     status: draft
     when:
       all:
+        - { metric: rest_temp, op: "==", value: room }
         - { metric: batter_rest_min, op: ">=", value: null }  # TBD: same threshold as pop-rest-001
     outcome: Deeper, more complex flavor
     reason: >
