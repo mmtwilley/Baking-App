@@ -4,7 +4,8 @@
 #   id             stable; never reuse
 #   recipe_types   list of recipe types the rule applies to; a rule for a
 #                  parent type also applies to its children (see
-#                  recipe_types: below), never the other way round
+#                  recipe_types: below), never the other way round;
+#                  [all] means every recipe type
 #   status         draft | active | contested | retired
 #   when           all: [...] or any: [...] of conditions
 #                  condition: { metric, op, value }
@@ -35,10 +36,16 @@
 #     proof_level       under / correct / over  (press test)
 #     dough_rotated_between_turns, rested_before_shaping   true / false
 #     knead_rest_breaks                                    true / false
+#     sugar_timing, fat_timing, salt_timing   with_flour / delayed
+#     addin_timing      early / after_development
+#     alcohol_in_liquid, tangzhong_used, potato_added      true / false
 #   Calculated from the recipe:
 #     flour_protein_pct     weighted average protein % of all flours
 #     wheat_flour_fraction  wheat flour weight / total flour weight (0-1)
+#     whole_wheat_fraction  whole-wheat flour weight / total flour weight (0-1)
 #     total_hydration_pct   total water (including hidden water) / flour
+#     fat_pct               total fat / flour
+#     dough_ph              estimated; needs pH values per ingredient
 
 schema_version: 1
 
@@ -609,4 +616,247 @@ rules:
     confidence: medium
     sources:
       - { key: lamb2024, page: "16" }
+    contested_with: []
+
+  # ---------------------------------------------------------------- flour choice
+
+  - id: flour-strength-001
+    title: Doughs that must rise and hold shape need bread flour
+    recipe_types: [croissant, focaccia, milk_bread, brioche, bagel]
+    status: draft
+    when:
+      all:
+        - { metric: flour_protein_pct, op: "<", value: 12 }  # below Lamb's "high" band (p.14)
+    outcome: Softer, fluffier result with less rise and less defined shape
+    reason: >
+      These doughs depend on strength. Bread flour builds a springy gluten
+      network that traps lots of CO2; all-purpose flour can't build it as well.
+    fix: Use bread flour (12-14% protein).
+    confidence: medium
+    sources:
+      - { key: lamb2024, page: "16-17" }
+      - { key: lamb2024, page: "14", note: "protein bands" }
+    contested_with: []
+
+  - id: flour-stretch-001
+    title: Stretch doughs don't need bread flour
+    recipe_types: [pie_dough, puff_pastry, strudel, filo, pasta, cannoli]
+    status: draft
+    when:
+      all:
+        - { metric: flour_protein_pct, op: ">=", value: 12 }
+    outcome: Chewier, crisper texture than needed; all-purpose flour would do
+    reason: >
+      These doughs need to stretch, not trap gas, so all-purpose flour is
+      enough. Bread flour gives a crisper, chewier result.
+    fix: Use all-purpose flour.
+    confidence: low                # CHECK: Lamb says bread flour isn't necessary, not that it hurts
+    sources:
+      - { key: lamb2024, page: "16-17" }
+    contested_with: []
+
+  # ---------------------------------------------------------------- gluten factors
+
+  - id: gen-sugar-001
+    title: Sugar added with the flour weakens gluten
+    recipe_types: [all]
+    status: draft
+    when:
+      all:
+        - { metric: sugar_timing, op: "==", value: with_flour }
+    outcome: Less gluten; more tender, less structure
+    reason: >
+      Sugar attracts water and competes with the flour proteins for it,
+      leaving them less water to form gluten.
+    fix: To build more gluten, hold the sugar back from the first mix.
+    confidence: medium
+    sources:
+      - { key: lamb2024, page: "19" }
+    contested_with: []
+
+  - id: gen-fat-001
+    title: Fat mixed into the flour early limits gluten
+    recipe_types: [all]
+    status: draft
+    when:
+      all:
+        - { metric: fat_timing, op: "==", value: with_flour }
+    outcome: Less gluten; more tender, less structure
+    reason: >
+      Fat and water don't mix, so flour coated in fat gets less access to
+      the water it needs to form gluten.
+    fix: To build more gluten, add fat after the gluten has partly developed.
+    confidence: medium
+    sources:
+      - { key: lamb2024, page: "19" }
+    contested_with: []
+
+  - id: gen-fat-002
+    title: A high fat amount caps gluten strength
+    recipe_types: [all]
+    status: draft
+    when:
+      all:
+        - { metric: fat_pct, op: ">=", value: null }  # TBD: no amount in source
+    outcome: Less gluten strength; more tender
+    reason: >
+      The more fat in the dough, the more it limits how strong the gluten
+      network can get.
+    fix: null
+    confidence: medium
+    sources:
+      - { key: lamb2024, page: "19" }
+    contested_with: []
+
+  - id: gen-fat-003
+    title: Liquid fat makes dough stretchier
+    recipe_types: [all]
+    status: draft
+    when:
+      all:
+        - { metric: fat_melted, op: "==", value: true }  # CHECK: rename to fat_liquid?
+    outcome: More extensible dough without adding water
+    reason: >
+      Liquid fats like oil lubricate the dough, so it stretches more easily.
+    fix: null
+    confidence: medium
+    sources:
+      - { key: lamb2024, page: "19" }
+    contested_with: []
+
+  - id: gen-bran-001
+    title: Whole-wheat flour gives less volume
+    recipe_types: [all]
+    status: draft
+    when:
+      all:
+        - { metric: whole_wheat_fraction, op: ">", value: null }  # TBD: no amount in source
+    outcome: Less volume
+    reason: >
+      Sharp bits of bran cut through gluten strands as the dough is worked.
+    fix: Sift out the bran, soak it, and add it back after the gluten develops.
+    confidence: medium
+    sources:
+      - { key: lamb2024, page: "19" }
+    contested_with: []
+
+  - id: gen-salt-001
+    title: Salt added with the flour strengthens gluten
+    recipe_types: [all]
+    status: draft
+    when:
+      all:
+        - { metric: salt_timing, op: "==", value: with_flour }
+    outcome: More gluten strength
+    reason: >
+      Salt strengthens the bonds between gluten proteins.
+    fix: null
+    confidence: medium
+    sources:
+      - { key: lamb2024, page: "19" }
+    contested_with: []
+
+  - id: gen-ph-001
+    title: Very acidic or alkaline dough weakens gluten
+    recipe_types: [all]
+    status: draft
+    when:
+      any:
+        - { metric: dough_ph, op: "<", value: 5 }
+        - { metric: dough_ph, op: ">", value: 7 }
+    outcome: Less gluten; more tender structure
+    reason: >
+      Gluten is strongest when slightly acidic. Below pH 5 (for example,
+      sour cream or buttermilk) or above 7 (baking soda), it weakens.
+      A splash of lemon juice or vinegar can lower pH slightly to help it.
+    fix: null
+    confidence: medium             # CHECK: dough_ph needs pH values per ingredient
+    sources:
+      - { key: lamb2024, page: "19" }
+    contested_with: []
+
+  - id: gen-time-001
+    title: Batter left to sit develops more gluten
+    recipe_types: [muffin, cake]
+    status: draft
+    when:
+      all:
+        - { metric: batter_rest_min, op: ">", value: null }  # TBD: no time in source
+    outcome: More gluten; less tender
+    reason: >
+      The longer flour and water sit together, the stronger the gluten
+      gets, even without mixing.
+    fix: Mix briefly and bake soon after mixing.
+    confidence: medium             # CHECK: test against ATK frozen-batter muffins, which rest long
+    sources:
+      - { key: lamb2024, page: "19" }
+    contested_with: []
+
+  - id: gen-alcohol-001
+    title: Alcohol in place of some liquid makes dough more tender
+    recipe_types: [all]
+    status: draft
+    when:
+      all:
+        - { metric: alcohol_in_liquid, op: "==", value: true }
+    outcome: Less gluten; more tender or short texture
+    reason: >
+      Alcohol hydrates the flour with less water, so less gluten forms.
+    fix: null
+    confidence: medium
+    sources:
+      - { key: lamb2024, page: "19" }
+    contested_with: []
+
+  - id: gen-addin-001
+    title: Add-ins mixed in early interfere with gluten
+    recipe_types: [all]
+    status: draft
+    when:
+      all:
+        - { metric: addin_timing, op: "==", value: early }
+    outcome: Less gluten development
+    reason: >
+      Nuts, chocolate chips or herbs get in the way of the gluten network
+      as it forms.
+    fix: To build more gluten, add them after the gluten has partly developed.
+    confidence: medium
+    sources:
+      - { key: lamb2024, page: "19" }
+    contested_with: []
+
+  # ---------------------------------------------------------------- starch
+
+  - id: bread-tangzhong-001
+    title: Tangzhong makes bread moister and softer
+    recipe_types: [bread]
+    status: draft
+    when:
+      all:
+        - { metric: tangzhong_used, op: "==", value: true }
+    outcome: Moister, softer, fluffier bread
+    reason: >
+      Cooking some flour with liquid gelatinizes the starch into a paste
+      that holds water in the dough.
+    fix: null
+    confidence: medium
+    sources:
+      - { key: lamb2024, page: "20" }
+    contested_with: []
+
+  - id: bread-potato-001
+    title: Cooked potato makes bread softer and squishier
+    recipe_types: [bread]
+    status: draft
+    when:
+      all:
+        - { metric: potato_added, op: "==", value: true }  # includes pumpkin or sweet potato
+    outcome: Softer, squishier, moister bread; easier to handle; subtle flavor
+    reason: >
+      Cooked potato starch holds a lot of water, adds body, and breaks up
+      the gluten network since potato has no gluten.
+    fix: null
+    confidence: medium
+    sources:
+      - { key: lamb2024, page: "20" }
     contested_with: []
