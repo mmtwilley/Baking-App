@@ -367,14 +367,16 @@ rules:
     when:
       all:
         - { metric: tangzhong_used, op: "==", value: true }
-    outcome: Moister, softer, fluffier bread
+    outcome: Moister, softer, fluffier bread; takes more water while staying manageable; better oven spring
     reason: >
       Cooking some flour with liquid gelatinizes the starch into a paste
-      that holds water in the dough.
+      that binds water. The dough can hold more water without becoming
+      hard to handle, and the extra water adds steam for oven spring.
     fix: null
     confidence: medium
     sources:
       - { key: lamb2024, page: "20" }
+      - { key: lamb2024, page: "21", note: "technique from Yvonne Chen, The 65-degree Bread Doctor" }
     contested_with: []
 
   - id: bread-potato-001
@@ -392,4 +394,41 @@ rules:
     confidence: medium
     sources:
       - { key: lamb2024, page: "20" }
+    contested_with: []
+
+  - id: bagel-boil-001
+    title: Skipping the boil gives bagels a softer crust and more spread
+    recipe_types: [bagel]
+    status: draft
+    when:
+      all:
+        - { metric: bagel_boiled, op: "==", value: false }
+    outcome: No chewy crust; bagels spread more and lose the dense, chewy middle
+    reason: >
+      Boiling quickly gelatinizes the starch on the surface into a
+      flexible crust. That crust sets the shape and limits outward
+      expansion in the oven, giving the dense, chewy interior.
+    fix: Boil the bagels before baking.
+    confidence: medium
+    sources:
+      - { key: lamb2024, page: "21" }
+    contested_with: []
+
+  - id: choux-cook-001
+    title: Choux paste must reach 185°F on the stovetop
+    recipe_types: [choux]
+    status: draft
+    when:
+      all:
+        - { metric: choux_paste_temp_f, op: "<", value: 185 }
+    outcome: Starch not fully gelatinized; paste may not expand and set properly  # CHECK: Lamb doesn't state the result of underheating
+    reason: >
+      Cooking the paste gelatinizes the starch and denatures the flour
+      proteins, cutting gluten sharply. The paste then stretches without
+      springing back, expands as steam escapes, and is set by the starch
+      and egg proteins. Reaching 185°F confirms the starch has gelatinized.
+    fix: Keep cooking the paste until a probe thermometer reads 185°F.
+    confidence: medium
+    sources:
+      - { key: lamb2024, page: "21" }
     contested_with: []

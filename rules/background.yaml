@@ -1,0 +1,59 @@
+# Background notes: cited facts that explain how baking works but give no
+# condition a rule could check. The LLM layer can use them in explanations,
+# and a note can become a rule if a source later gives a checkable condition.
+#
+# Fields: id, topic, summary (paraphrased, never copied), recipe_types,
+# sources. Schema and recipe types: see README.md.
+
+schema_version: 1
+
+notes:
+  # ---------------------------------------------------------------- gluten
+
+  - id: bg-gluten-001
+    topic: Gluten needs water to form
+    summary: >
+      Glutenin and gliadin in wheat flour only unfold and bond into gluten
+      once hydrated. Dry flour forms no gluten.
+    recipe_types: [all]
+    sources:
+      - { key: lamb2024, page: "14" }
+
+  # ---------------------------------------------------------------- starch
+
+  - id: bg-starch-001
+    topic: Starch gelatinization range
+    summary: >
+      When starch is heated with enough water, its granules absorb water
+      and swell into a thick mesh. This is irreversible. It starts at
+      149°F and is complete by 203°F.
+    recipe_types: [all]
+    sources:
+      - { key: lamb2024, page: "20" }
+
+  - id: bg-starch-002
+    topic: Pastry cream gets its texture from starch
+    summary: >
+      Starch thickens pastry cream into a stable, thick mixture. Eggs
+      coagulate too, but mainly add flavor rather than texture.
+    recipe_types: [pastry_cream]
+    sources:
+      - { key: lamb2024, page: "21" }
+
+  - id: bg-starch-003
+    topic: Starch helps set cake structure
+    summary: >
+      As the batter heats in the oven, starch gelatinizes around the
+      expanding air pockets, which gives the cake its structure.
+    recipe_types: [cake]
+    sources:
+      - { key: lamb2024, page: "21" }
+
+  - id: bg-starch-004
+    topic: Rice pudding thickens from released starch
+    summary: >
+      Rice absorbs milk and releases starch into it, which thickens the
+      pudding to a creamy texture.
+    recipe_types: [rice_pudding]
+    sources:
+      - { key: lamb2024, page: "21" }

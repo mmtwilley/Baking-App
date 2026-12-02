@@ -8,6 +8,7 @@
 # type: bool | number (with unit) | enum (with values)
 #
 # Percentages are of total flour weight (baker's percentage) unless noted.
+# Temperatures are in degrees Fahrenheit; metric names end in _f.
 
 schema_version: 1
 
@@ -74,6 +75,11 @@ metrics:
     kind: recipe
     type: bool
     definition: Cooked potato, sweet potato or pumpkin is mixed into the dough.
+
+  bagel_boiled:
+    kind: recipe
+    type: bool
+    definition: Bagels are boiled before baking.
 
   # ---------------------------------------------------------------- resting and timing
 
@@ -182,6 +188,12 @@ metrics:
     definition: >
       Press test. under = springs back quickly and completely; correct =
       springs back slightly; over = doesn't spring back.
+
+  choux_paste_temp_f:
+    kind: observed
+    type: number
+    unit: degrees F
+    definition: Temperature of the choux paste at the end of stovetop cooking, by probe thermometer.
 
   # ---------------------------------------------------------------- calculated
 

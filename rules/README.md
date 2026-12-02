@@ -9,6 +9,7 @@ Rules paraphrased from baking books, with citations.
 | `sources.yaml` | Bibliography. Rules cite sources by key. |
 | `recipe_types.yaml` | Recipe type → parent type table. |
 | `metrics.yaml` | Metric dictionary: every metric rules can use. |
+| `background.yaml` | Background notes: cited facts that explain mechanisms but give no condition to check. Used for explanations; can become rules later. |
 | `<source key>.yaml` | Rules whose first source is that book, e.g. `delwiche2025.yaml`. |
 | `unsourced.yaml` | Rules with no source yet. Move a rule to its book's file once you find one. |
 
@@ -43,6 +44,8 @@ Comments marked `TBD` or `CHECK` are open questions to settle before a rule move
 ## Metrics
 
 Every metric is defined in `metrics.yaml`, with its kind, type, unit or allowed values, and definition. A rule that uses a metric not listed there is an error.
+
+Temperatures are in °F, and temperature metric names end in `_f`.
 
 Each metric has a kind:
 
