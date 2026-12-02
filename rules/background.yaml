@@ -57,3 +57,44 @@ notes:
     recipe_types: [rice_pudding]
     sources:
       - { key: lamb2024, page: "21" }
+
+  # ---------------------------------------------------------------- baker's percentages
+
+  - id: bg-pct-001
+    topic: Compare ingredients to flour weight, not the whole batch
+    summary: >
+      Flour provides most of the structure in traditional baked goods, so
+      ingredient amounts are best compared to flour weight. Percentages of
+      the whole batch mislead, because add-ins like chocolate chips and
+      nuts inflate the total.
+    recipe_types: [all]
+    sources:
+      - { key: delwiche2025, page: "25" }
+
+  - id: bg-pct-002
+    topic: In bread, hydration and fat vary most between recipes
+    summary: >
+      Yeast and salt amounts stay fairly steady across bread recipes. The
+      big differences are in hydration (water, milk or eggs) and fat.
+    recipe_types: [bread]
+    sources:
+      - { key: lamb2024, page: "21-22" }
+
+  - id: bg-pct-003
+    topic: Lean vs. enriched doughs
+    summary: >
+      Lean doughs (pizza, baguettes) are little more than flour, water and
+      salt. Enriched doughs (brioche, cinnamon buns) add sugar, eggs or fat
+      for flavor and a fluffier, softer texture, and usually more sugar.
+    recipe_types: [bread]
+    sources:
+      - { key: lamb2024, page: "21-22" }
+
+  - id: bg-cookie-001
+    topic: Add-ins affect cookie spread far less than fat
+    summary: >
+      Chocolate chips, nuts and other add-ins change a cookie's spread and
+      structure, but much less than the amount of fat in the base dough.
+    recipe_types: [cookie]
+    sources:
+      - { key: delwiche2025, page: "25" }

@@ -218,6 +218,26 @@ metrics:
     unit: fraction (0-1)
     definition: Whole-wheat flour weight / total flour weight.
 
+  liquid_pct:
+    kind: calculated
+    type: number
+    unit: percent of flour weight
+    definition: >
+      Whole weight of liquid ingredients (water, milk, eggs, cream, juice
+      and so on) / total flour weight. This is how many bakers and books
+      count hydration. Use it when a source does; use total_hydration_pct
+      when a source counts only the water inside ingredients. Needs an
+      is_liquid flag per ingredient. CHECK: whether honey and other
+      syrups count as liquid.
+
+  butter_pct:
+    kind: calculated
+    type: number
+    unit: percent of flour weight
+    definition: >
+      Whole weight of butter / total flour weight. Use it when a source
+      compares butter amounts; fat_pct counts only the fat inside it.
+
   total_hydration_pct:
     kind: calculated
     type: number

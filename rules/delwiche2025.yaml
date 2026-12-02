@@ -389,3 +389,23 @@ rules:
     sources:
       - { key: delwiche2025, page: "53" }
     contested_with: []
+
+  # ---------------------------------------------------------------- cookies
+
+  - id: cookie-fat-001
+    title: More butter relative to flour makes cookies spread more
+    recipe_types: [cookie]
+    status: draft
+    when:
+      all:
+        - { metric: butter_pct, op: ">", value: null }  # TBD: no threshold in excerpt
+    outcome: More spread, less structure
+    reason: >
+      Flour provides most of a cookie's structure and fat pushes it to
+      spread, so the balance between them decides the shape. Compare
+      butter to flour weight, not to the whole batch.
+    fix: Reduce the butter or increase the flour.
+    confidence: medium
+    sources:
+      - { key: delwiche2025, page: "25" }
+    contested_with: []

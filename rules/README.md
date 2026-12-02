@@ -13,7 +13,7 @@ Rules paraphrased from baking books, with citations.
 | `<source key>.yaml` | Rules whose first source is that book, e.g. `delwiche2025.yaml`. |
 | `unsourced.yaml` | Rules with no source yet. Move a rule to its book's file once you find one. |
 
-Every rules file starts with `schema_version: 1` and a `rules:` list. Keep each file under 500 lines. If a source's file grows past that, split it by topic, e.g. `lamb2024-bread.yaml`.
+Every rules file starts with `schema_version: 1` and a `rules:` list. Keep each file under 500 lines. If a source's file grows past that, split it by topic, e.g. `lamb2024-bread.yaml` and `lamb2024-gluten.yaml`.
 
 ## Rule fields
 
@@ -52,6 +52,15 @@ Each metric has a kind:
 - `recipe`: known before you start (ingredients and planned method).
 - `observed`: judged during the bake, such as the stretch or press test. Rules using these can diagnose a bake but can't predict from a recipe alone.
 - `calculated`: computed from the recipe's ingredients and weights.
+
+### Whole weights vs. components
+
+Books count ingredients in two ways, so some quantities have two metrics. Each rule uses whichever one its source uses:
+
+| Whole weight | Component inside it |
+|---|---|
+| `liquid_pct`: milk, eggs, water and so on at full weight | `total_hydration_pct`: only the water inside them |
+| `butter_pct`: butter at full weight | `fat_pct`: only the fat inside it, from all ingredients |
 
 ### Notes for the ingredient table
 

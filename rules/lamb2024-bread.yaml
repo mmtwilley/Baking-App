@@ -1,4 +1,4 @@
-# Rules whose first source is Lamb, Sift (2024).
+# Rules whose first source is Lamb, Sift (2024): bread, flour choice, starch and hydration.
 # Schema and metrics: see README.md.
 
 schema_version: 1
@@ -50,7 +50,7 @@ rules:
     status: draft
     when:
       all:
-        - { metric: total_hydration_pct, op: ">=", value: null }  # TBD: "high hydration" not defined
+        - { metric: liquid_pct, op: ">=", value: null }  # TBD: "high hydration" not defined
         - { metric: knead_rest_breaks, op: "==", value: false }
     outcome: Tight dough with poor flexibility
     reason: >
@@ -114,43 +114,6 @@ rules:
       - { key: lamb2024, page: "16" }
     contested_with: []
 
-  # ---------------------------------------------------------------- laminated dough
-
-  - id: lam-knead-001
-    title: Rotate laminated dough between turns
-    recipe_types: [croissant, puff_pastry]
-    status: draft
-    when:
-      all:
-        - { metric: dough_rotated_between_turns, op: "==", value: false }
-    outcome: Gluten develops unevenly, in one direction
-    reason: >
-      Gluten forms in the direction the dough is worked. Rotating it
-      between turns spreads the development evenly.
-    fix: Turn the dough 90 degrees before each fold.
-    confidence: medium
-    sources:
-      - { key: lamb2024, page: "15" }
-    contested_with: []
-
-  - id: lam-relax-001
-    title: Laminated dough needs at least 45 minutes to relax
-    recipe_types: [croissant, puff_pastry]
-    status: draft
-    when:
-      all:
-        - { metric: relax_min, op: "<", value: 45 }
-    outcome: Hard to shape; may bake misshapen
-    reason: >
-      Heavy stretching leaves the gluten tight, like a worked muscle.
-      Resting lets the proteins loosen so the dough becomes stretchy
-      again without losing its strength.
-    fix: Rest the dough at least 45 minutes before shaping.
-    confidence: medium
-    sources:
-      - { key: lamb2024, page: "16" }
-    contested_with: []
-
   # ---------------------------------------------------------------- flour choice
 
   - id: flour-strength-001
@@ -186,176 +149,6 @@ rules:
     confidence: low                # CHECK: Lamb says bread flour isn't necessary, not that it hurts
     sources:
       - { key: lamb2024, page: "16-17" }
-    contested_with: []
-
-  # ---------------------------------------------------------------- gluten factors
-
-  - id: gen-sugar-001
-    title: Sugar added with the flour weakens gluten
-    recipe_types: [all]
-    status: draft
-    when:
-      all:
-        - { metric: sugar_timing, op: "==", value: with_flour }
-    outcome: Less gluten; more tender, less structure
-    reason: >
-      Sugar attracts water and competes with the flour proteins for it,
-      leaving them less water to form gluten.
-    fix: To build more gluten, hold the sugar back from the first mix.
-    confidence: medium
-    sources:
-      - { key: lamb2024, page: "19" }
-    contested_with: []
-
-  - id: gen-fat-001
-    title: Fat mixed into the flour early limits gluten
-    recipe_types: [all]
-    status: draft
-    when:
-      all:
-        - { metric: fat_timing, op: "==", value: with_flour }
-    outcome: Less gluten; more tender, less structure
-    reason: >
-      Fat and water don't mix, so flour coated in fat gets less access to
-      the water it needs to form gluten.
-    fix: To build more gluten, add fat after the gluten has partly developed.
-    confidence: medium
-    sources:
-      - { key: lamb2024, page: "19" }
-    contested_with: []
-
-  - id: gen-fat-002
-    title: A high fat amount caps gluten strength
-    recipe_types: [all]
-    status: draft
-    when:
-      all:
-        - { metric: fat_pct, op: ">=", value: null }  # TBD: no amount in source
-    outcome: Less gluten strength; more tender
-    reason: >
-      The more fat in the dough, the more it limits how strong the gluten
-      network can get.
-    fix: null
-    confidence: medium
-    sources:
-      - { key: lamb2024, page: "19" }
-    contested_with: []
-
-  - id: gen-fat-003
-    title: Liquid fat makes dough stretchier
-    recipe_types: [all]
-    status: draft
-    when:
-      all:
-        - { metric: fat_melted, op: "==", value: true }  # CHECK: rename to fat_liquid?
-    outcome: More extensible dough without adding water
-    reason: >
-      Liquid fats like oil lubricate the dough, so it stretches more easily.
-    fix: null
-    confidence: medium
-    sources:
-      - { key: lamb2024, page: "19" }
-    contested_with: []
-
-  - id: gen-bran-001
-    title: Whole-wheat flour gives less volume
-    recipe_types: [all]
-    status: draft
-    when:
-      all:
-        - { metric: whole_wheat_fraction, op: ">", value: null }  # TBD: no amount in source
-    outcome: Less volume
-    reason: >
-      Sharp bits of bran cut through gluten strands as the dough is worked.
-    fix: Sift out the bran, soak it, and add it back after the gluten develops.
-    confidence: medium
-    sources:
-      - { key: lamb2024, page: "19" }
-    contested_with: []
-
-  - id: gen-salt-001
-    title: Salt added with the flour strengthens gluten
-    recipe_types: [all]
-    status: draft
-    when:
-      all:
-        - { metric: salt_timing, op: "==", value: with_flour }
-    outcome: More gluten strength
-    reason: >
-      Salt strengthens the bonds between gluten proteins.
-    fix: null
-    confidence: medium
-    sources:
-      - { key: lamb2024, page: "19" }
-    contested_with: []
-
-  - id: gen-ph-001
-    title: Excess baking soda weakens gluten
-    recipe_types: [all]
-    status: draft
-    when:
-      all:
-        - { metric: soda_neutralization_ratio, op: "<", value: 0.85 }  # CHECK: cutoff has no source
-    outcome: Less gluten; more tender structure
-    reason: >
-      Gluten is strongest when slightly acidic. Baking soda left without
-      enough acid to react with makes the batter alkaline (above pH 7),
-      which weakens it. Lamb's acidic limit (below pH 5) isn't covered
-      because batter pH can't be estimated from the recipe.
-    fix: null
-    confidence: medium
-    sources:
-      - { key: lamb2024, page: "19" }
-    contested_with: []
-
-  - id: gen-time-001
-    title: Batter left to sit develops more gluten
-    recipe_types: [muffin, cake]
-    status: draft
-    when:
-      all:
-        - { metric: batter_rest_min, op: ">", value: null }  # TBD: no time in source
-    outcome: More gluten; less tender
-    reason: >
-      The longer flour and water sit together, the stronger the gluten
-      gets, even without mixing.
-    fix: Mix briefly and bake soon after mixing.
-    confidence: medium             # CHECK: test against ATK frozen-batter muffins, which rest long
-    sources:
-      - { key: lamb2024, page: "19" }
-    contested_with: []
-
-  - id: gen-alcohol-001
-    title: Alcohol in place of some liquid makes dough more tender
-    recipe_types: [all]
-    status: draft
-    when:
-      all:
-        - { metric: alcohol_in_liquid, op: "==", value: true }
-    outcome: Less gluten; more tender or short texture
-    reason: >
-      Alcohol hydrates the flour with less water, so less gluten forms.
-    fix: null
-    confidence: medium
-    sources:
-      - { key: lamb2024, page: "19" }
-    contested_with: []
-
-  - id: gen-addin-001
-    title: Add-ins mixed in early interfere with gluten
-    recipe_types: [all]
-    status: draft
-    when:
-      all:
-        - { metric: addin_timing, op: "==", value: early }
-    outcome: Less gluten development
-    reason: >
-      Nuts, chocolate chips or herbs get in the way of the gluten network
-      as it forms.
-    fix: To build more gluten, add them after the gluten has partly developed.
-    confidence: medium
-    sources:
-      - { key: lamb2024, page: "19" }
     contested_with: []
 
   # ---------------------------------------------------------------- starch
@@ -431,4 +224,42 @@ rules:
     confidence: medium
     sources:
       - { key: lamb2024, page: "21" }
+    contested_with: []
+
+  # ---------------------------------------------------------------- hydration
+
+  - id: bread-hyd-001
+    title: Low-hydration dough gives a dense, even, chewy crumb
+    recipe_types: [bread]
+    status: draft
+    when:
+      all:
+        - { metric: liquid_pct, op: "between", value: [50, 60] }  # CHECK: confirm Lamb counts milk and eggs at full weight
+    outcome: Denser, even crumb with a lot of chew; holds its shape well. Dough comes together easily and feels stiff.
+    reason: >
+      With less liquid, the dough is tight and easy to mix, and bakes into
+      a close, chewy crumb that keeps its shape. Lamb suggests it for
+      babka and bagels.
+    fix: null
+    confidence: medium
+    sources:
+      - { key: lamb2024, page: "21-22" }
+    contested_with: []
+
+  - id: bread-hyd-002
+    title: Higher-hydration dough gives a softer, more open crumb but is harder to handle
+    recipe_types: [bread]
+    status: draft
+    when:
+      all:
+        - { metric: liquid_pct, op: ">", value: 60 }  # CHECK: 60 is the top of Lamb's low band, not her stated cutoff
+    outcome: Softer, more tender crumb, possibly open and glassy like focaccia. Dough is stickier and slower to build gluten.
+    reason: >
+      More liquid makes a wetter, looser dough. The crumb gets softer and
+      can turn irregular and open, but the dough is harder to handle and
+      takes longer to develop strong gluten.
+    fix: null
+    confidence: medium
+    sources:
+      - { key: lamb2024, page: "21-22" }
     contested_with: []
