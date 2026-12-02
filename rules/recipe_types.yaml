@@ -1,0 +1,25 @@
+# Recipe type -> parent type (null = top level). Chains are allowed,
+# e.g. a rule for bread also applies to croissant.
+recipe_types:
+  bread: null
+  focaccia: bread
+  milk_bread: bread
+  brioche: bread
+  bagel: bread
+  croissant: bread          # yeasted, so proofing and kneading rules apply
+
+  cake: null
+  pound_cake: cake
+  sponge_cake: cake
+
+  pastry: null
+  pie_dough: pastry
+  puff_pastry: pastry
+  strudel: pastry
+  filo: pastry
+  cannoli: pastry
+
+  muffin: null
+  popover: null
+  meringue: null
+  pasta: null

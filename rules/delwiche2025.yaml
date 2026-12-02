@@ -1,0 +1,389 @@
+# Rules whose first source is Delwiche, Dessert Course (2025).
+# Schema and metrics: see README.md.
+
+schema_version: 1
+
+rules:
+
+  # ---------------------------------------------------------------- general
+
+  - id: gen-mix-001
+    title: Use the wet & dry method with liquid sweeteners or melted fat
+    recipe_types: [muffin]         # CHECK: p.30 doesn't name recipe types
+    status: draft
+    when:
+      any:
+        - { metric: sweetener_liquid, op: "==", value: true }
+        - { metric: fat_melted, op: "==", value: true }
+    outcome: Wet & dry method is the best fit for this recipe
+    reason: >
+      Liquid sweeteners like honey and melted fats or oils blend easily
+      with the other wet ingredients, which is what this method relies on.
+    fix: Mix the wet and dry ingredients separately, then combine.
+    confidence: medium
+    sources:
+      - { key: delwiche2025, page: "30" }
+    contested_with: []
+
+  # ---------------------------------------------------------------- popovers
+
+  - id: pop-mix-001
+    title: Lumpy or streaky batter makes weak, uneven popovers
+    recipe_types: [popover]
+    status: draft
+    when:
+      all:
+        - { metric: batter_lumpy, op: "==", value: true }
+    outcome: Popovers struggle to hold their shape; hard flour clumps and bits of scrambled egg in the interior
+    reason: >
+      Steam makes popovers rise, but starch and protein from evenly mixed
+      flour and eggs are what set the shape. Clumps of flour and streaks
+      of egg leave weak spots and cook into hard or rubbery bits.
+    fix: Mix until the batter is smooth, with no flour lumps or egg streaks.
+    confidence: medium
+    sources:
+      - { key: delwiche2025, page: "33" }
+    contested_with: []
+
+  - id: pop-rest-001
+    title: Resting the batter gives a higher rise and better shape
+    recipe_types: [popover]
+    status: draft
+    when:
+      all:
+        - { metric: batter_rest_min, op: ">=", value: null }  # TBD: rest time not in excerpt
+    outcome: Higher rise; popovers hold their shape better
+    reason: >
+      Resting gives the flour time to absorb the liquid fully, which
+      strengthens the structure.
+    fix: null
+    confidence: medium
+    sources:
+      - { key: delwiche2025, page: "33" }
+    contested_with: []
+
+  - id: pop-rest-002
+    title: Resting the batter deepens flavor
+    recipe_types: [popover]
+    status: draft
+    when:
+      all:
+        - { metric: batter_rest_min, op: ">=", value: null }  # TBD: same threshold as pop-rest-001
+    outcome: Deeper, more complex flavor
+    reason: >
+      Water activates enzymes in the flour that break down starches and
+      proteins during the rest, building flavor.
+    fix: null
+    confidence: medium
+    sources:
+      - { key: delwiche2025, page: "33" }
+    contested_with: []
+
+  # ---------------------------------------------------------------- muffins
+
+  - id: muf-mix-001
+    title: Overmixing muffin batter develops gluten
+    recipe_types: [muffin]
+    status: draft
+    when:
+      all:
+        - { metric: mix_level, op: "==", value: overmixed }
+    outcome: More gluten development   # CHECK: excerpt doesn't name the texture result
+    reason: >
+      Every extra stir after the wet and dry ingredients meet builds
+      more gluten.
+    fix: Combine the wet and dry ingredients in as few stirs as possible.
+    confidence: medium
+    sources:
+      - { key: delwiche2025, page: "35" }
+    contested_with: []
+
+  - id: muf-mix-002
+    title: Too few stirs can leave leaveners unevenly mixed
+    recipe_types: [muffin]
+    status: draft
+    when:
+      all:
+        - { metric: mix_level, op: "==", value: undermixed }
+    outcome: Baking soda or powder unevenly distributed
+    reason: >
+      Minimal stirring limits gluten but may not spread the leaveners
+      evenly through the batter.
+    fix: null
+    confidence: medium
+    sources:
+      - { key: delwiche2025, page: "35" }
+    contested_with: []
+
+  # ---------------------------------------------------------------- cakes
+
+  - id: cake-cream-001
+    title: Under-creaming butter and sugar gives a denser cake
+    recipe_types: [cake]
+    status: draft
+    when:
+      all:
+        - { metric: mix_method, op: "==", value: creaming }
+        - { metric: creaming_adequate, op: "==", value: false }
+    outcome: Shorter, denser cake
+    reason: >
+      Sugar crystals cut air pockets into the butter during creaming. In
+      the oven, heat and leaveners expand those pockets, so less creaming
+      means less lift.
+    fix: Cream until the mixture is visibly lighter in color and larger in volume.
+    confidence: medium
+    sources:
+      - { key: delwiche2025, page: "39" }
+    contested_with: []
+
+  - id: cake-egg-001
+    title: Adding eggs all at once breaks the emulsion
+    recipe_types: [cake]
+    status: draft
+    when:
+      all:
+        - { metric: mix_method, op: "==", value: creaming }
+        - { metric: egg_addition, op: "==", value: all_at_once }
+    outcome: Uneven baking, splotchy look, inconsistent interior texture
+    reason: >
+      Eggs are about 75% water, which doesn't mix easily with butterfat.
+      Lecithin in the yolks can bind them, but only if the eggs go in
+      gradually; all at once, the mixture splits.
+    fix: Add the eggs gradually, mixing well after each addition.
+    confidence: medium
+    sources:
+      - { key: delwiche2025, page: "39" }
+    contested_with: []
+
+  - id: pcake-mix-001
+    title: Overmixing pound cake makes it gummy and tough
+    recipe_types: [pound_cake]     # CHECK: own type, or part of cake?
+    status: draft
+    when:
+      all:
+        - { metric: mix_level, op: "==", value: overmixed }
+    outcome: Gummy, tough interior
+    reason: >
+      Pound cake should be dense but tender. Overmixing builds gluten,
+      which is the quickest way to lose that tenderness.
+    fix: Alternate the wet and dry additions so the batter comes together with less mixing.
+    confidence: medium
+    sources:
+      - { key: delwiche2025, page: "39" }  # CHECK: page for the pound cake excerpt
+    contested_with: []
+
+  - id: cake-rcream-001
+    title: Reverse creaming gives a fine, velvety crumb and a level top
+    recipe_types: [cake]
+    status: draft
+    when:
+      all:
+        - { metric: mix_method, op: "==", value: reverse_creaming }
+    outcome: Fine, velvety texture; modest rise with a level top
+    reason: >
+      Coating the flour in fat first keeps its proteins from linking into
+      gluten, and the method uses little mixing. The cake rises less than
+      with creaming, which gives a flat top.
+    fix: null
+    confidence: medium
+    sources:
+      - { key: delwiche2025, page: "41" }
+    contested_with: []
+
+  - id: cake-rcream-002
+    title: Reverse-creamed batter still needs some aeration
+    recipe_types: [cake]
+    status: draft
+    when:
+      all:
+        - { metric: mix_method, op: "==", value: reverse_creaming }
+        - { metric: mix_level, op: "==", value: undermixed }
+    outcome: Weak rise
+    reason: >
+      Leaveners need air already beaten into the batter to work with;
+      too little mixing leaves them without it.
+    fix: Mix at moderate speed long enough to aerate, but keep mixing time short.
+    confidence: medium
+    sources:
+      - { key: delwiche2025, page: "41" }
+    contested_with: []
+
+  - id: sponge-whip-001
+    title: Under-whipped eggs make a dense, rubbery sponge cake
+    recipe_types: [sponge_cake]
+    status: draft
+    when:
+      all:
+        - { metric: egg_whip_level, op: "==", value: under }
+    outcome: Runny batter that bakes into a dense, rubbery cake
+    reason: >
+      Whipped eggs provide much of the lift and structure alongside the
+      baking powder. Cutting the whipping short leaves too little air.
+    fix: Whip the eggs fully before moving on.
+    confidence: medium
+    sources:
+      - { key: delwiche2025, page: "45" }
+    contested_with: []
+
+  - id: sponge-fold-001
+    title: Vigorous folding deflates sponge cake batter
+    recipe_types: [sponge_cake]
+    status: draft
+    when:
+      all:
+        - { metric: mix_level, op: "==", value: overmixed }
+    outcome: Short, dense cake
+    reason: >
+      The cake depends on the volume built while whipping. Properly whipped
+      eggs tolerate some mixing, but heavy-handed folding knocks the air out.
+    fix: Fold gently by hand rather than with a mixer.
+    confidence: medium
+    sources:
+      - { key: delwiche2025, page: "45" }
+    contested_with: []
+
+  # ---------------------------------------------------------------- meringue
+
+  - id: mer-yolk-001
+    title: Egg yolk in the whites stops meringue from whipping
+    recipe_types: [meringue]       # CHECK: which recipe is p.47 from?
+    status: draft
+    when:
+      all:
+        - { metric: yolk_in_whites, op: "==", value: true }
+    outcome: Meringue won't whip properly or hold air
+    reason: >
+      Fat from the yolk coats the egg-white proteins so they slip past each
+      other instead of linking into bubbles that trap air.
+    fix: Separate eggs carefully; start over if any yolk gets into the whites.
+    confidence: high               # CHECK: comfortable with high?
+    sources:
+      - { key: delwiche2025, page: "47" }
+    contested_with: []
+
+  - id: mer-whip-001
+    title: Overwhipped meringue deflates when mixed into batter
+    recipe_types: [meringue]       # CHECK: same as above
+    status: draft
+    when:
+      all:
+        - { metric: meringue_peak, op: "==", value: overwhipped }
+    outcome: Meringue too stiff to blend in; batter deflates
+    reason: >
+      Whites pass through soft, medium and stiff peaks before being
+      overmixed. Past that point the meringue is too stiff to fold into
+      the other ingredients without losing air.
+    fix: Stop whipping at the peak stage the recipe calls for.
+    confidence: medium
+    sources:
+      - { key: delwiche2025, page: "47" }
+    contested_with: []
+
+  # ---------------------------------------------------------------- bread
+
+  - id: bread-knead-001
+    title: Under-kneaded dough without a long rest bakes short and dense
+    recipe_types: [bread]
+    status: draft
+    when:
+      all:
+        - { metric: gluten_stage, op: "in", value: [low, medium] }
+        - { metric: extended_rest, op: "==", value: false }
+    outcome: Short, dense bread instead of tall and fluffy
+    reason: >
+      Kneading builds the gluten web that gives bread its structure.
+      Without enough kneading, or a long rest to build gluten instead, the
+      structure is too weak.
+    fix: Knead longer, or give the dough an extended rest.
+    confidence: medium
+    sources:
+      - { key: delwiche2025, page: "51" }
+    contested_with: []
+
+  - id: bread-proof-001
+    title: Underproofed dough bursts and bakes dense
+    recipe_types: [bread]
+    status: draft
+    when:
+      all:
+        - { metric: proof_level, op: "==", value: under }
+    outcome: Bread may burst while baking; dense interior
+    reason: >
+      The dough hasn't had time to rise. A gentle press that springs back
+      quickly and completely shows this.
+    fix: Proof longer, until a gentle press springs back only slightly.
+    confidence: medium
+    sources:
+      - { key: delwiche2025, page: "51" }
+    contested_with: []
+
+  - id: bread-proof-002
+    title: Overproofed dough deflates and bakes coarse
+    recipe_types: [bread]
+    status: draft
+    when:
+      all:
+        - { metric: proof_level, op: "==", value: over }
+    outcome: Dough deflates in the oven; coarse interior
+    reason: >
+      Dough that doesn't spring back at all when pressed has risen too
+      far and can't hold up once it heats.
+    fix: Shorten the proof; use the press test to check sooner.
+    confidence: medium
+    sources:
+      - { key: delwiche2025, page: "51" }
+    contested_with: []
+
+  - id: bread-rest-001
+    title: A long cold rest builds flavor and gluten
+    recipe_types: [bread]
+    status: draft
+    when:
+      all:
+        - { metric: extended_rest, op: "==", value: true }
+    outcome: More flavor; gluten develops without extra kneading
+    reason: >
+      Gluten forms as the flour hydrates over time. During a long rest,
+      such as overnight in the fridge, enzymes in the flour and yeast keep
+      working, and the longer fermentation adds flavor.
+    fix: null
+    confidence: medium
+    sources:
+      - { key: delwiche2025, page: "53" }
+    contested_with: []
+
+  # ---------------------------------------------------------------- focaccia
+
+  - id: foc-fold-001
+    title: Skipping folds gives a lower, tighter focaccia
+    recipe_types: [focaccia]
+    status: draft
+    when:
+      all:
+        - { metric: stretch_folds_done, op: "==", value: false }
+    outcome: Lower rise; less open interior
+    reason: >
+      A few folds strengthen this low-knead dough just enough to rise high
+      with an open structure.
+    fix: Add a few sets of folds during the first rise.
+    confidence: medium
+    sources:
+      - { key: delwiche2025, page: "53" }
+    contested_with: []
+
+  - id: foc-fold-002
+    title: Folding too soon after mixing tears the dough
+    recipe_types: [focaccia]
+    status: draft
+    when:
+      all:
+        - { metric: first_fold_min, op: "<", value: 30 }
+    outcome: Dough rips and tears during folding
+    reason: >
+      Freshly mixed dough has little strength. After about 30 minutes it
+      has built enough structure to stretch.
+    fix: Wait about 30 minutes after mixing before the first fold.
+    confidence: medium
+    sources:
+      - { key: delwiche2025, page: "53" }
+    contested_with: []

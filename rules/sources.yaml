@@ -1,0 +1,16 @@
+# Bibliography. Rules cite these by key.
+
+sources:
+  delwiche2025:
+    author: Benjamin Delwiche
+    title: "Dessert Course: Lessons in the Whys and Hows of Baking"
+    publisher: DK
+    year: 2025
+    type: book
+
+  lamb2024:
+    author: Nicola Lamb
+    title: "Sift: The Elements of Great Baking"
+    publisher: Clarkson Potter
+    year: 2024
+    type: book

@@ -1,0 +1,40 @@
+# Rules with no source yet. Move each to its book's file once sourced.
+# Schema and metrics: see README.md.
+
+schema_version: 1
+
+rules:
+
+  # ---------------------------------------------------------------- chemical leavening
+
+  - id: leav-soda-001
+    title: Too little acid for the baking soda gives a soapy, metallic taste
+    recipe_types: [all]            # not evaluated when the recipe has no soda
+    status: draft
+    when:
+      all:
+        - { metric: soda_neutralization_ratio, op: "<", value: 0.85 }  # CHECK: cutoff has no source
+    outcome: Soapy or metallic flavor
+    reason: >
+      Baking soda needs acid to react. Whatever isn't neutralized stays in
+      the bake as an alkaline residue that tastes soapy or metallic.
+    fix: Reduce the baking soda, or add an acidic ingredient such as buttermilk or yogurt.
+    confidence: medium
+    sources: []                    # TBD: needs a source
+    contested_with: []
+
+  - id: leav-acid-001
+    title: Much more acid than the baking soda can use tastes tangy
+    recipe_types: [all]            # not evaluated when the recipe has no soda
+    status: draft
+    when:
+      all:
+        - { metric: soda_neutralization_ratio, op: ">", value: 1.15 }  # CHECK: cutoff has no source
+    outcome: Tangy or sour flavor
+    reason: >
+      Acid left over after the soda is used up stays in the bake and can
+      taste sharp. Mild excess is usually fine.
+    fix: Add a little more baking soda, or use less of the acidic ingredient.
+    confidence: low
+    sources: []                    # TBD: needs a source
+    contested_with: []
