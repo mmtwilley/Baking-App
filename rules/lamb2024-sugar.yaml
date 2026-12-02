@@ -1,0 +1,204 @@
+# Rules whose first source is Lamb, Sift (2024): sugar.
+# Schema and metrics: see README.md.
+
+schema_version: 1
+
+rules:
+
+  # ---------------------------------------------------------------- bread
+
+  - id: bread-sugar-001
+    title: Too much sugar slows fermentation and weakens bread
+    recipe_types: [bread]
+    status: draft
+    when:
+      all:
+        - { metric: sugar_pct, op: ">", value: null }  # TBD: Lamb gives no sugar amounts
+    outcome: Slow fermentation; weak gluten and structure
+    reason: >
+      Sugar pulls water away from the yeast and the flour proteins. In large
+      amounts it dehydrates the yeast and holds back gluten.
+    fix: Reduce the sugar, or use more yeast for an enriched dough.
+    confidence: medium
+    sources:
+      - { key: lamb2024, page: "28" }
+      - { key: lamb2024, page: "29" }
+    contested_with: []
+
+  - id: bread-sugar-002
+    title: A little sugar speeds up fermentation
+    recipe_types: [bread]
+    status: draft
+    when:
+      all:
+        - { metric: sugar_pct, op: ">", value: 0 }
+        - { metric: sugar_pct, op: "<=", value: null }  # TBD: Lamb gives no sugar amounts
+    outcome: Faster fermentation
+    reason: >
+      A small amount of sugar gives the yeast an easy start.
+    fix: null
+    confidence: medium
+    sources:
+      - { key: lamb2024, page: "28" }
+      - { key: lamb2024, page: "29" }
+    contested_with: []
+
+  # ---------------------------------------------------------------- cakes
+
+  - id: cake-sugar-001
+    title: Too little sugar makes a dry cake
+    recipe_types: [cake]
+    status: draft
+    when:
+      all:
+        - { metric: sugar_pct, op: "<", value: null }  # TBD: Lamb gives no sugar amounts
+    outcome: Dry cake
+    reason: >
+      Sugar attracts and holds water, keeping the crumb moist.
+    fix: Most cakes tolerate about 20% less sugar than written; go no lower without testing.
+    confidence: medium
+    sources:
+      - { key: lamb2024, page: "29" }
+    contested_with: []
+
+  - id: cake-sugar-002
+    title: Too much sugar weakens cake structure
+    recipe_types: [cake]
+    status: draft
+    when:
+      all:
+        - { metric: sugar_pct, op: ">", value: null }  # TBD: Lamb gives no sugar amounts
+    outcome: Weak structure; hard, dry crust
+    reason: >
+      Sugar holds back gluten formation and starch gelatinization, both of
+      which build structure.
+    fix: Reduce the sugar.
+    confidence: medium
+    sources:
+      - { key: lamb2024, page: "28" }
+      - { key: lamb2024, page: "29" }
+    contested_with: []
+
+  # ---------------------------------------------------------------- cookies
+
+  - id: cookie-sugar-001
+    title: Too little sugar stops cookies spreading
+    recipe_types: [cookie]
+    status: draft
+    when:
+      all:
+        - { metric: sugar_pct, op: "<", value: null }  # TBD: Lamb gives no sugar amounts
+    outcome: Cookies don't spread and lack flavor
+    reason: >
+      Sugar helps cookie dough loosen and spread as it bakes.
+    fix: null
+    confidence: medium
+    sources:
+      - { key: lamb2024, page: "29" }
+    contested_with: []
+
+  - id: cookie-sugar-002
+    title: Too much sugar makes cookies spread too far
+    recipe_types: [cookie]
+    status: draft
+    when:
+      all:
+        - { metric: sugar_pct, op: ">", value: null }  # TBD: Lamb gives no sugar amounts
+    outcome: Too much spread; may burn; overly chewy or sticky
+    reason: >
+      Excess sugar over-loosens the dough and browns quickly.
+    fix: Reduce the sugar.
+    confidence: medium
+    sources:
+      - { key: lamb2024, page: "29" }
+    contested_with: []
+
+  # ---------------------------------------------------------------- fruit
+
+  - id: pie-fruit-001
+    title: Macerating fruit helps it hold its shape when cooked
+    recipe_types: [pie_filling]
+    status: draft
+    when:
+      all:
+        - { metric: fruit_macerated, op: "==", value: false }
+    outcome: Fruit breaks down more during cooking; no syrup drawn off
+    reason: >
+      Sugar draws juice out of the fruit before cooking, so the fruit keeps
+      its shape better, and the juice makes a syrup.
+    fix: Toss the fruit with sugar and let it sit before cooking.
+    confidence: medium
+    sources:
+      - { key: lamb2024, page: "28" }
+    contested_with: []
+
+  - id: preserve-sugar-001
+    title: "Too little sugar: preserves don't set"
+    recipe_types: [fruit_preserve]
+    status: draft
+    when:
+      all:
+        - { metric: sugar_fruit_ratio, op: "<", value: null }  # TBD: Lamb gives no sugar amounts
+    outcome: Not sweet enough; doesn't set
+    reason: >
+      Sugar binds water, which helps the fruit set. The right amount also
+      limits microbial growth and spoilage.
+    fix: null
+    confidence: medium
+    sources:
+      - { key: lamb2024, page: "28" }
+      - { key: lamb2024, page: "29" }
+    contested_with: []
+
+  - id: preserve-sugar-002
+    title: Too much sugar makes preserves cloying
+    recipe_types: [fruit_preserve]
+    status: draft
+    when:
+      all:
+        - { metric: sugar_fruit_ratio, op: ">", value: null }  # TBD: Lamb gives no sugar amounts
+    outcome: Overly sweet; thick, cloying texture
+    reason: >
+      Past the amount needed to set and preserve, extra sugar only adds
+      sweetness and thickness.
+    fix: Reduce the sugar.
+    confidence: medium
+    sources:
+      - { key: lamb2024, page: "29" }
+    contested_with: []
+
+  # ---------------------------------------------------------------- frozen desserts
+
+  - id: icecream-sugar-001
+    title: Too little sugar makes ice cream icy and hard
+    recipe_types: [ice_cream]
+    status: draft
+    when:
+      all:
+        - { metric: sugar_pct_total, op: "<", value: null }  # TBD: Lamb gives no sugar amounts
+    outcome: Icy, hard ice cream
+    reason: >
+      Sugar binds water and lowers the freezing point, so less of the mix
+      freezes solid.
+    fix: null
+    confidence: medium
+    sources:
+      - { key: lamb2024, page: "28" }
+      - { key: lamb2024, page: "29" }
+    contested_with: []
+
+  - id: icecream-sugar-002
+    title: Too much sugar stops ice cream freezing properly
+    recipe_types: [ice_cream]
+    status: draft
+    when:
+      all:
+        - { metric: sugar_pct_total, op: ">", value: null }  # TBD: Lamb gives no sugar amounts
+    outcome: Overly sweet; doesn't freeze properly
+    reason: >
+      Too much sugar lowers the freezing point so far that the mix stays soft.
+    fix: Reduce the sugar.
+    confidence: medium
+    sources:
+      - { key: lamb2024, page: "29" }
+    contested_with: []

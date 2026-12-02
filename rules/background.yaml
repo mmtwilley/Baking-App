@@ -98,3 +98,59 @@ notes:
     recipe_types: [cookie]
     sources:
       - { key: delwiche2025, page: "25" }
+
+  # ---------------------------------------------------------------- sugar
+
+  - id: bg-sugar-001
+    topic: Sugars differ in sweetness
+    summary: >
+      Sucrose, fructose, glucose, lactose and maltose each taste more or
+      less sweet. Choosing between them can balance a bake's sweetness.
+    recipe_types: [all]
+    sources:
+      - { key: lamb2024, page: "26" }
+
+  - id: bg-sugar-002
+    topic: Sugar affects nearly every part of a bake
+    summary: >
+      Granular and liquid sugars both tenderize and keep bakes moist. Sugar
+      also affects color, leavening, egg foams and shape.
+    recipe_types: [all]
+    sources:
+      - { key: lamb2024, page: "26" }
+
+  - id: bg-sugar-003
+    topic: Sugar raises the setting point of custards
+    summary: >
+      Sugar keeps egg proteins from unfolding, which delays coagulation, so
+      custards set at a higher temperature.
+    recipe_types: [all]
+    sources:
+      - { key: lamb2024, page: "28" }
+
+  - id: bg-sugar-004
+    topic: Sugar stabilizes egg foams
+    summary: >
+      By binding water, sugar helps whipped egg foams such as meringue
+      become stiff and stable.
+    recipe_types: [meringue]
+    sources:
+      - { key: lamb2024, page: "28" }
+
+  - id: bg-sugar-005
+    topic: Sugar delays starch gelatinization
+    summary: >
+      Sugar competes with starch for water, delaying gelatinization. This
+      helps make tender, moist cakes and open-crumbed breads.
+    recipe_types: [cake, bread]
+    sources:
+      - { key: lamb2024, page: "28" }
+
+  - id: bg-sugar-006
+    topic: Most cakes tolerate 20% less sugar
+    summary: >
+      Reducing the sugar by about 20% gives a similar result in most cake
+      recipes. How much sugar to use otherwise depends on the bake.
+    recipe_types: [cake]
+    sources:
+      - { key: lamb2024, page: "29" }

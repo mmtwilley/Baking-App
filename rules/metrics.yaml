@@ -76,6 +76,11 @@ metrics:
     type: bool
     definition: Cooked potato, sweet potato or pumpkin is mixed into the dough.
 
+  fruit_macerated:
+    kind: recipe
+    type: bool
+    definition: Fruit is tossed with sugar and left to release juice before cooking.
+
   bagel_boiled:
     kind: recipe
     type: bool
@@ -237,6 +242,28 @@ metrics:
     definition: >
       Whole weight of butter / total flour weight. Use it when a source
       compares butter amounts; fat_pct counts only the fat inside it.
+
+  sugar_pct:
+    kind: calculated
+    type: number
+    unit: percent of flour weight
+    definition: >
+      Whole weight of all sugars and syrups (granulated, brown, honey and
+      so on) / total flour weight.
+
+  sugar_pct_total:
+    kind: calculated
+    type: number
+    unit: percent of total weight
+    definition: >
+      Whole weight of all sugars and syrups / total weight of the recipe.
+      For recipes with no flour, such as ice cream.
+
+  sugar_fruit_ratio:
+    kind: calculated
+    type: number
+    unit: ratio
+    definition: Whole weight of all sugars / weight of fruit. For jams and compotes.
 
   total_hydration_pct:
     kind: calculated

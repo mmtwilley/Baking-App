@@ -22,6 +22,7 @@ rules:
     confidence: medium
     sources:
       - { key: lamb2024, page: "19" }
+      - { key: lamb2024, page: "28" }
     contested_with: []
 
   - id: gen-fat-001

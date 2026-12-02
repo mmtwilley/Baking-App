@@ -41,6 +41,12 @@ Operators: `<` `<=` `>` `>=` `==` `!=` `between` (`[lo, hi]`) `in` (`[a, b, ...]
 
 Comments marked `TBD` or `CHECK` are open questions to settle before a rule moves from `draft` to `active`.
 
+Open questions that affect many rules:
+
+- **Sugar amounts.** Lamb (pp.28-29) describes too little vs. too much sugar for bread, cake, cookies, preserves and ice cream, but gives no amounts, so those thresholds are all `TBD`. Look for typical sugar ranges in other sources.
+- **Lamb's hydration counting.** `bread-hyd-001` and `bread-hyd-002` assume she counts milk and eggs at full weight. Confirm from her baker's-percentage examples.
+- **Egg yolks and sugar.** Lamb (p.28) says sugar left on yolks "burns" them into lumps. Waiting on her "All About Eggs" section for details.
+
 ## Metrics
 
 Every metric is defined in `metrics.yaml`, with its kind, type, unit or allowed values, and definition. A rule that uses a metric not listed there is an error.
@@ -66,4 +72,5 @@ Books count ingredients in two ways, so some quantities have two metrics. Each r
 
 - `total_hydration_pct` counts all water, including water inside eggs, butter and dairy. It is not a measure of water available to the flour. A "functional hydration" estimate would need a calculation from a source.
 - `soda_neutralization_ratio` needs `acid_meq_per_100g` for each acidic ingredient (buttermilk, yogurt, sour cream, brown sugar, lemon juice, natural cocoa, cream of tartar). Store a source and the measurement conditions with each value (for example, which brand of cocoa). These vary by product, so they aren't universal constants.
+- Lamb (p.28) says sugar provides acid that reacts with baking soda. Plain white sugar isn't acidic, so this likely means brown sugar, honey or molasses; give those an acid value.
 - Sanity checks for acid values: ½ tsp baking soda per cup of buttermilk; about 2 tsp cream of tartar per tsp of soda.

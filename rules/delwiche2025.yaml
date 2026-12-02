@@ -136,6 +136,7 @@ rules:
     confidence: medium
     sources:
       - { key: delwiche2025, page: "39" }
+      - { key: lamb2024, page: "28" }
     contested_with: []
 
   - id: cake-egg-001

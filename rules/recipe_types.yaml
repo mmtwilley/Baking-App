@@ -27,3 +27,9 @@ recipe_types:
   pastry_cream: null
   rice_pudding: null
   cookie: null
+  pie_filling: null
+  ice_cream: null
+
+  fruit_preserve: null
+  jam: fruit_preserve
+  compote: fruit_preserve
