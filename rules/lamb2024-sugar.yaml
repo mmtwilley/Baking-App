@@ -118,21 +118,23 @@ rules:
   - id: cake-honey-001
     title: Swapping some sugar for honey doesn't help a creamed cake rise
     recipe_types: [cake]
-    status: draft
+    status: contested
     when:
       all:
         - { metric: mix_method, op: "==", value: creaming }
         - { metric: sweetener_liquid, op: "==", value: true }
-    outcome: No extra rise despite honey's water content; less air beaten in during creaming
+    outcome: Less airy cake; no extra rise despite the syrup's water content
     reason: >
-      You might expect honey's water to add steam and lift, but honey
-      can't beat air into butter the way sugar crystals do, so the cake
-      loses creamed air instead.
-    fix: null
-    confidence: medium             # CHECK: excerpt cut off mid-sentence
+      You might expect the water in honey or maple syrup to add steam and
+      lift. But that water gets in the way of the air pockets sugar
+      crystals cut into butter during creaming, so the cake ends up less
+      airy.
+    fix: Use granulated sugar for creaming.
+    confidence: medium
     sources:
       - { key: lamb2024, page: "29" }
-    contested_with: []
+      - { key: lamb2024, page: "31" }
+    contested_with: [gen-liqsugar-001]   # same source disagrees on p.31; let bake results decide
 
   # ---------------------------------------------------------------- cookies
 
@@ -279,4 +281,114 @@ rules:
     confidence: medium
     sources:
       - { key: lamb2024, page: "29" }
+    contested_with: []
+
+  # ---------------------------------------------------------------- liquid sugars
+
+  - id: gen-liqsugar-001
+    title: Liquid sugar makes bakes more tender and lofty
+    recipe_types: [all]
+    status: contested
+    when:
+      all:
+        - { metric: sweetener_liquid, op: "==", value: true }
+    outcome: More tender, loftier bake
+    reason: >
+      Liquid sugars bring extra water, which adds tenderness and steam
+      for lift.
+    fix: null
+    confidence: medium
+    sources:
+      - { key: lamb2024, page: "31" }
+    contested_with: [cake-honey-001]   # same source says the opposite for creamed cakes (pp.29, 31)
+
+  - id: gen-caramel-001
+    title: Honey and other fructose sugars brown and burn sooner
+    recipe_types: [all]
+    status: draft
+    when:
+      all:
+        - { metric: fructose_sweetener, op: "==", value: true }
+    outcome: Darker color; burns more easily
+    reason: >
+      Fructose caramelizes at about 230°F, far lower than sucrose and
+      glucose at about 320°F. The Maillard reaction browns the bake at
+      the same time.
+    fix: null
+    confidence: medium
+    sources:
+      - { key: lamb2024, page: "31" }
+    contested_with: []
+
+  - id: shortbread-syrup-001
+    title: Liquid sugar in shortbread needs less other liquid
+    recipe_types: [shortbread]
+    status: draft
+    when:
+      all:
+        - { metric: sweetener_liquid, op: "==", value: true }
+        - { metric: liquid_reduced_for_syrup, op: "==", value: false }
+    outcome: Dough wetter than intended  # CHECK: Lamb says to adjust but doesn't describe the result
+    reason: >
+      Liquid sugars are 20-30% water. In a wet batter that hardly matters,
+      but a dry dough like shortbread can't absorb the extra.
+    fix: Reduce the other liquid, or add flour, to make up for the syrup's water.
+    confidence: medium
+    sources:
+      - { key: lamb2024, page: "31" }
+    contested_with: []
+
+  # ---------------------------------------------------------------- sugar syrups
+
+  - id: syrup-cryst-001
+    title: Stirring a sugar syrup makes it crystallize
+    recipe_types: [sugar_syrup]
+    status: draft
+    when:
+      all:
+        - { metric: syrup_stirred, op: "==", value: true }
+    outcome: Syrup crystallizes into chunks
+    reason: >
+      Dissolved sugar is kept apart by the water. Stirring knocks the
+      sugar molecules together, and they re-form crystals that spread
+      quickly through the syrup.
+    fix: Add water and heat to melt the crystals, or start again.
+    confidence: medium
+    sources:
+      - { key: lamb2024, page: "32" }
+    contested_with: []
+
+  - id: syrup-cryst-002
+    title: Undissolved sugar seeds crystallization
+    recipe_types: [sugar_syrup]
+    status: draft
+    when:
+      all:
+        - { metric: undissolved_sugar, op: "==", value: true }
+    outcome: Syrup crystallizes into chunks
+    reason: >
+      A few undissolved crystals give the dissolved sugar something to
+      build on, and crystallization spreads from there.
+    fix: Add water and heat to melt the crystals, or start again.
+    confidence: medium
+    sources:
+      - { key: lamb2024, page: "32" }
+    contested_with: []
+
+  - id: syrup-cryst-003
+    title: Invert sugar helps syrups resist crystallization
+    recipe_types: [sugar_syrup]
+    status: draft
+    when:
+      all:
+        - { metric: invert_sugar_used, op: "==", value: true }
+    outcome: Syrup resists crystallization
+    reason: >
+      Invert sugars like golden syrup and honey are sucrose split into
+      glucose and fructose. These bind water more easily, which helps keep
+      the sugar from re-forming crystals.
+    fix: null
+    confidence: medium
+    sources:
+      - { key: lamb2024, page: "32" }
     contested_with: []

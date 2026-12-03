@@ -136,6 +136,7 @@ notes:
     recipe_types: [meringue]
     sources:
       - { key: lamb2024, page: "28" }
+      - { key: lamb2024, page: "31" }
 
   - id: bg-sugar-005
     topic: Sugar delays starch gelatinization
@@ -193,3 +194,59 @@ notes:
     recipe_types: [pie_filling, fruit_preserve, cake, meringue]
     sources:
       - { key: lamb2024, page: "29" }
+
+  - id: bg-sugar-011
+    topic: Caramelization temperatures
+    summary: >
+      Sucrose and glucose caramelize at about 320°F; fructose-containing
+      sugars like honey at about 230°F. Caramelization and the Maillard
+      reaction both brown a bake at the same time.
+    recipe_types: [all]
+    sources:
+      - { key: lamb2024, page: "31" }
+
+  - id: bg-sugar-012
+    topic: Maple syrup and honey have strong flavors
+    summary: >
+      Sugars differ in sweetness, and maple syrup and honey also carry
+      strong flavors that a recipe needs to account for.
+    recipe_types: [all]
+    sources:
+      - { key: lamb2024, page: "31" }
+
+  - id: bg-sugar-013
+    topic: Powdered sugar adds starch and dissolves fast
+    summary: >
+      Powdered sugar contains added starch, which some recipes rely on, and
+      its fine particles dissolve quickly into other ingredients.
+    recipe_types: [all]
+    sources:
+      - { key: lamb2024, page: "31" }
+
+  - id: bg-sugar-014
+    topic: Concentrated syrups crystallize more easily
+    summary: >
+      The more sugar relative to water, the more chances sugar molecules
+      have to meet and re-form crystals. As a syrup boils and loses water,
+      the risk rises.
+    recipe_types: [sugar_syrup]
+    sources:
+      - { key: lamb2024, page: "32" }
+
+  - id: bg-sugar-015
+    topic: Crystallization is sometimes wanted
+    summary: >
+      Controlled crystallization makes sugared fruit and crystallized nuts.
+    recipe_types: [sugar_syrup]
+    sources:
+      - { key: lamb2024, page: "32" }
+
+  - id: bg-sugar-016
+    topic: What invert sugar is
+    summary: >
+      Invert sugar is sucrose broken into glucose and fructose, usually by
+      heating it in liquid with an acid. Golden syrup and honey are
+      examples.
+    recipe_types: [all]
+    sources:
+      - { key: lamb2024, page: "32" }

@@ -88,6 +88,23 @@ metrics:
     type: bool
     definition: Fresh fruit is spooned onto a finished dessert, such as a cake or pavlova.
 
+  fructose_sweetener:
+    kind: recipe
+    type: bool
+    definition: >
+      Recipe uses a fructose-rich sweetener, such as honey or agave.
+      Maple syrup doesn't count; it is mostly sucrose.
+
+  liquid_reduced_for_syrup:
+    kind: recipe
+    type: bool
+    definition: Other liquid was reduced, or flour added, to make up for the water in a liquid sugar.
+
+  invert_sugar_used:
+    kind: recipe
+    type: bool
+    definition: A sugar syrup includes invert sugar, such as golden syrup or honey.
+
   bagel_boiled:
     kind: recipe
     type: bool
@@ -206,6 +223,16 @@ metrics:
     type: number
     unit: degrees F
     definition: Temperature of the choux paste at the end of stovetop cooking, by probe thermometer.
+
+  syrup_stirred:
+    kind: observed
+    type: bool
+    definition: Sugar syrup was stirred or agitated while cooking.
+
+  undissolved_sugar:
+    kind: observed
+    type: bool
+    definition: Undissolved sugar crystals got into the syrup, for example from the pan's sides.
 
   # ---------------------------------------------------------------- calculated
 

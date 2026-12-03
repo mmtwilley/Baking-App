@@ -73,4 +73,6 @@ Books count ingredients in two ways, so some quantities have two metrics. Each r
 - `total_hydration_pct` counts all water, including water inside eggs, butter and dairy. It is not a measure of water available to the flour. A "functional hydration" estimate would need a calculation from a source.
 - `soda_neutralization_ratio` needs `acid_meq_per_100g` for each acidic ingredient (buttermilk, yogurt, sour cream, brown sugar, lemon juice, natural cocoa, cream of tartar). Store a source and the measurement conditions with each value (for example, which brand of cocoa). These vary by product, so they aren't universal constants.
 - Lamb (p.28) says sugar provides acid that reacts with baking soda. Plain white sugar isn't acidic, so this likely means brown sugar, honey or molasses; give those an acid value.
+- Liquid sugars (honey, maple syrup, golden syrup) are 20-30% water (Lamb p.31). Store each one's water content so `total_hydration_pct` can count it.
+- Flag fructose-rich sweeteners (honey, agave) for `fructose_sweetener`, and note that powdered sugar contains starch.
 - Sanity checks for acid values: ½ tsp baking soda per cup of buttermilk; about 2 tsp cream of tartar per tsp of soda.
