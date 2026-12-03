@@ -1,0 +1,42 @@
+# Reference tables: cited lookup data that calculated metrics use.
+# Stored as the source prints them, including any gaps or overlaps.
+# Schema and metrics: see README.md.
+
+schema_version: 1
+
+tables:
+  flour_protein_bands:
+    description: Flour strength by protein content.
+    used_by: [flour_protein_pct]
+    unit: percent protein
+    source: { key: lamb2024, page: "14" }
+    note: >
+      As printed, 9-9.5% falls in two bands and 14-15% in none. CHECK p.14.
+    rows:
+      - { band: low,         min: 6,  max: 8 }
+      - { band: low_medium,  min: 8,  max: 9.5 }
+      - { band: medium_high, min: 9,  max: 12 }
+      - { band: high,        min: 12, max: 14 }
+      - { band: very_high,   min: 15, max: null }
+
+  syrup_stages:
+    description: >
+      Sugar syrup stages by temperature. The hotter the syrup, the less
+      water is left. Names come from the cold-water test.
+    used_by: [syrup_temp_vs_target]
+    unit: degrees F
+    source: { key: lamb2024, page: "33" }
+    note: >
+      Gaps at 235-239, 266-270 and 311-320 belong to no stage; treat a
+      temperature there as between the neighboring stages. Firm ball,
+      hard crack and caramel have no texture description yet. The book's
+      sugar percentages are left out: for thread stage they don't add up
+      with the water percentage. CHECK p.33.
+    rows:
+      - { stage: thread,     min_f: 221, max_f: 235, water_pct: "20-25", texture: Runny }
+      - { stage: soft_ball,  min_f: 239, max_f: 244, water_pct: "15-20", texture: Stretchy but still soft }
+      - { stage: firm_ball,  min_f: 244, max_f: 250, water_pct: "10-15", texture: null }
+      - { stage: hard_ball,  min_f: 250, max_f: 266, water_pct: "5-10",  texture: Pliable but thick }
+      - { stage: soft_crack, min_f: 270, max_f: 293, water_pct: "<5",    texture: "Can't be lifted or stretched out of its container" }
+      - { stage: hard_crack, min_f: 293, max_f: 311, water_pct: "<5",    texture: null }
+      - { stage: caramel,    min_f: 320, max_f: 320, water_pct: "0",     texture: null }

@@ -250,3 +250,24 @@ notes:
     recipe_types: [all]
     sources:
       - { key: lamb2024, page: "32" }
+
+  - id: bg-sugar-017
+    topic: Syrup temperature tracks sugar concentration
+    summary: >
+      Sugar raises water's boiling point above 212°F. As a syrup heats,
+      water boils off, so a higher temperature means a more concentrated
+      syrup that flows less once cool.
+    recipe_types: [sugar_syrup]
+    sources:
+      - { key: lamb2024, page: "32" }
+
+  - id: bg-sugar-018
+    topic: Judge syrups with a thermometer, not by eye
+    summary: >
+      A syrup thickens and its bubbles slow as it heats, but stages are
+      very hard to judge visually. A digital thermometer avoids mistakes.
+      The stage names come from the older test of dropping a little syrup
+      into cold water and feeling its texture.
+    recipe_types: [sugar_syrup]
+    sources:
+      - { key: lamb2024, page: "33" }

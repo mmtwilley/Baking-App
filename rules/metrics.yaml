@@ -105,6 +105,12 @@ metrics:
     type: bool
     definition: A sugar syrup includes invert sugar, such as golden syrup or honey.
 
+  syrup_target_stage:
+    kind: recipe
+    type: enum
+    values: [thread, soft_ball, firm_ball, hard_ball, soft_crack, hard_crack, caramel]
+    definition: Syrup stage the recipe calls for. Stages are defined in reference.yaml.
+
   bagel_boiled:
     kind: recipe
     type: bool
@@ -234,6 +240,12 @@ metrics:
     type: bool
     definition: Undissolved sugar crystals got into the syrup, for example from the pan's sides.
 
+  syrup_temp_f:
+    kind: observed
+    type: number
+    unit: degrees F
+    definition: Highest temperature the sugar syrup reached, by digital thermometer.
+
   # ---------------------------------------------------------------- calculated
 
   flour_protein_pct:
@@ -298,6 +310,15 @@ metrics:
     type: number
     unit: ratio
     definition: Whole weight of all sugars / weight of fruit. For jams and compotes.
+
+  syrup_temp_vs_target:
+    kind: calculated
+    type: enum
+    values: [under, within, over]
+    definition: >
+      Compares syrup_temp_f with the range for syrup_target_stage in
+      reference.yaml (syrup_stages). A temperature in a gap between stages
+      counts as under or over, depending on which side of the target it is.
 
   total_hydration_pct:
     kind: calculated

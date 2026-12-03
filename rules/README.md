@@ -8,6 +8,7 @@ Rules paraphrased from baking books, with citations.
 |---|---|
 | `sources.yaml` | Bibliography. Rules cite sources by key. |
 | `recipe_types.yaml` | Recipe type → parent type table. |
+| `reference.yaml` | Reference tables from sources, such as syrup stages and flour protein bands, that calculated metrics look up. |
 | `metrics.yaml` | Metric dictionary: every metric rules can use. |
 | `background.yaml` | Background notes: cited facts that explain mechanisms but give no condition to check. Used for explanations; can become rules later. |
 | `<source key>.yaml` | Rules whose first source is that book, e.g. `delwiche2025.yaml`. |

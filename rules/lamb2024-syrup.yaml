@@ -1,0 +1,99 @@
+# Rules whose first source is Lamb, Sift (2024): sugar syrups.
+# Schema and metrics: see README.md. Syrup stages: see reference.yaml.
+
+schema_version: 1
+
+rules:
+
+  # ---------------------------------------------------------------- sugar syrups
+
+  - id: syrup-cryst-001
+    title: Stirring a sugar syrup makes it crystallize
+    recipe_types: [sugar_syrup]
+    status: draft
+    when:
+      all:
+        - { metric: syrup_stirred, op: "==", value: true }
+    outcome: Syrup crystallizes into chunks
+    reason: >
+      Dissolved sugar is kept apart by the water. Stirring knocks the
+      sugar molecules together, and they re-form crystals that spread
+      quickly through the syrup.
+    fix: Add water and heat to melt the crystals, or start again.
+    confidence: medium
+    sources:
+      - { key: lamb2024, page: "32" }
+    contested_with: []
+
+  - id: syrup-cryst-002
+    title: Undissolved sugar seeds crystallization
+    recipe_types: [sugar_syrup]
+    status: draft
+    when:
+      all:
+        - { metric: undissolved_sugar, op: "==", value: true }
+    outcome: Syrup crystallizes into chunks
+    reason: >
+      A few undissolved crystals give the dissolved sugar something to
+      build on, and crystallization spreads from there.
+    fix: >
+      To prevent it, wash down the pan sides with a wet pastry brush before
+      heating, and cover the pot for the first few minutes so steam
+      dissolves stray crystals. Once crystallized, add water and heat to
+      melt the crystals, or start again.
+    confidence: medium
+    sources:
+      - { key: lamb2024, page: "32" }
+    contested_with: []
+
+  - id: syrup-cryst-003
+    title: Invert sugar helps syrups resist crystallization
+    recipe_types: [sugar_syrup]
+    status: draft
+    when:
+      all:
+        - { metric: invert_sugar_used, op: "==", value: true }
+    outcome: Syrup resists crystallization
+    reason: >
+      Invert sugars like golden syrup and honey are sucrose split into
+      glucose and fructose. These bind water more easily, which helps keep
+      the sugar from re-forming crystals.
+    fix: null
+    confidence: medium
+    sources:
+      - { key: lamb2024, page: "32" }
+    contested_with: []
+
+  - id: syrup-temp-001
+    title: Syrup cooked below its target stage sets too soft
+    recipe_types: [sugar_syrup]
+    status: draft
+    when:
+      all:
+        - { metric: syrup_temp_vs_target, op: "==", value: under }
+    outcome: Flows more and sets softer than intended
+    reason: >
+      A syrup's temperature tracks how much water has boiled off. Stopping
+      short leaves more water, which keeps the sugar from setting as firmly.
+    fix: Cook to the target stage's temperature, checked with a digital thermometer.
+    confidence: medium
+    sources:
+      - { key: lamb2024, page: "32-33" }
+    contested_with: []
+
+  - id: syrup-temp-002
+    title: Syrup cooked above its target stage sets too hard
+    recipe_types: [sugar_syrup]
+    status: draft
+    when:
+      all:
+        - { metric: syrup_temp_vs_target, op: "==", value: over }
+    outcome: Flows less and sets harder than intended
+    reason: >
+      Going past the target boils off more water, leaving less to stop the
+      sugar settling back into its hard crystal structure.
+    fix: Cook only to the target stage's temperature, checked with a digital thermometer.
+    confidence: medium
+    sources:
+      - { key: lamb2024, page: "32-33" }
+    contested_with: []
