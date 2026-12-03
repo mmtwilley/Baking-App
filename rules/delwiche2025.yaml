@@ -250,7 +250,7 @@ rules:
 
   - id: mer-yolk-001
     title: Egg yolk in the whites stops meringue from whipping
-    recipe_types: [meringue]       # CHECK: which recipe is p.47 from?
+    recipe_types: [meringue, sponge_cake]   # p.47 is the tres leches sponge cake
     status: draft
     when:
       all:
@@ -267,7 +267,7 @@ rules:
 
   - id: mer-whip-001
     title: Overwhipped meringue deflates when mixed into batter
-    recipe_types: [meringue]       # CHECK: same as above
+    recipe_types: [meringue, sponge_cake]   # p.47 is the tres leches sponge cake
     status: draft
     when:
       all:
@@ -347,12 +347,16 @@ rules:
         - { metric: extended_rest, op: "==", value: true }
     outcome: More flavor; gluten develops without extra kneading
     reason: >
-      Gluten forms as the flour hydrates over time. During a long rest,
-      such as overnight in the fridge, enzymes in the flour and yeast keep
-      working, and the longer fermentation adds flavor.
+      Gluten forms as the flour hydrates over time; given long enough, a
+      rested dough gets as elastic as one worked in an industrial mixer.
+      During a long rest, such as overnight in the fridge, enzymes in the
+      flour and yeast break down proteins and starches, and the longer
+      fermentation adds flavor. Without that time, focaccia tastes of
+      little but olive oil.
     fix: null
     confidence: medium
     sources:
+      - { key: delwiche2025, page: "48" }
       - { key: delwiche2025, page: "53" }
     contested_with: []
 
